@@ -10,10 +10,10 @@ Independent multilingual literary edition inspired by **Vazha-Pshavela**'s work 
 
 ## Current Edition & Design Details
 
-- **Theme:** Dark literary palette (`#121614` background, `#181E1B` elevated cards, `#EAE4D8` text, `#D4B475` / `#C9A96E` antique gold accents).
+- **Theme:** Classic dark literary palette (`#171412` primary background, `#201C19` cards, `#EFE9DC` text, `#D4B475` / `#C8A663` antique gold accents).
 - **Typography:** `Noto Serif Georgian`, `Cormorant Garamond`, and `Amiri` (with RTL switching for Arabic).
 - **Reading Controls:** Language switcher (`ქართული` / `English` / `العربية`), adjustable font size (`A-` / `A+`), responsive mobile menu, Table of Contents anchor links, and chapter navigation.
-- **Logo Asset:** `assets/images/logo.png` (upload your chosen logo image to this path; note that the earlier screenshot upload is not a logo file).
+- **Logo Asset:** `assets/images/logo.png` with an `onerror` fallback so a missing file does not display a broken image icon.
 - **Footer Blog Button:** Links to `https://chargali-legacy.blogspot.com/?m=1`.
 
 ## Repository Structure
