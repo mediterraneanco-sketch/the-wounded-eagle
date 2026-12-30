@@ -1044,5 +1044,59 @@ Spread out, scattered across the field!</div>
       }
     });
   </script>
+<script>
+(function () {
+  const swap = (sel, from, to) =>
+    document.querySelectorAll(sel).forEach(el => {
+      el.textContent = el.textContent.replace(from, to);
+    });
+
+  swap('#chapter-2 p', 'რომელიც ბუნების კანონით ცას უნდა ეკუთვნოდა', 'რომლის ადგილი ბუნების კანონით ცაშია');
+  swap('#chapter-2 p', 'ფრენის უნარდაკარგული მაინც', 'ფრენადაკარგული არწივი მაინც');
+  swap('#chapter-4 p', 'ეს არწივი ხელში —', 'ეს არწივი ხელში ყვავ-ყორნებს —');
+  swap('#original-en .poem-box', 'Blood clung to its breast', 'Blood stains its breast');
+
+  // ვაჟას ბიოგრაფია ცალკე განყოფილებად
+  [['', 'ვაჟა-ფშაველას შესახებ'],
+   ['-en', 'About Vazha-Pshavela'],
+   ['-ar', 'عن فاجا بشافيلا']].forEach(([s, title]) => {
+    const author = document.getElementById('about-author' + s);
+    const bio = author.querySelector('p');
+    const box = document.createElement('section');
+    box.className = 'book-section';
+    box.id = 'about-vazha' + s;
+    const h = document.createElement('h2');
+    h.textContent = title;
+    box.append(h, bio);
+    author.before(box);
+
+    const toc = document.querySelector('#toc' + s + ' a[href="#about-author' + s + '"]');
+    const li = document.createElement('li');
+    li.innerHTML = '<a href="#about-vazha' + s + '"><span>' + title + '</span><span>→</span></a>';
+    toc.parentElement.before(li);
+  });
+
+  // ღილაკები აქტიურ ენაზე გადადის
+  document.querySelectorAll('nav a[href="#about-author"], #btnToc, #btnStart').forEach(a => {
+    const base = a.getAttribute('href').slice(1);
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const lang = document.body.dataset.lang;
+      const id = lang === 'ka' ? base
+        : base === 'chapter-1' ? 'ch1-' + lang : base + '-' + lang;
+      document.getElementById('navMenu').classList.remove('open');
+      document.getElementById(id).scrollIntoView();
+    });
+  });
+
+  document.querySelectorAll('section[id]').forEach(s => s.style.scrollMarginTop = '80px');
+
+  // #original-en ან #original-ar პირდაპირ გახსნა
+  const id = location.hash.slice(1);
+  const m = id.match(/-(en|ar)$/);
+  if (m) switchLang(m[1]);
+  if (id) setTimeout(() => document.getElementById(id)?.scrollIntoView(), 600);
+})();
+</script>
 </body>
 </html>
