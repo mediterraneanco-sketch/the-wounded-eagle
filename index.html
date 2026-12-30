@@ -190,11 +190,24 @@
       margin-bottom: 1.5rem;
     }
 
-    .eagle-emblem {
-      width: 88px;
-      height: 88px;
+    .logo-frame {
+      width: 120px;
+      height: 120px;
       margin: 0 auto 1.25rem;
-      opacity: 0.92;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .cover h1 {
@@ -412,42 +425,22 @@
     }
 
     .footer-links {
-      margin: 1.25rem 0;
+      margin: 1.5rem 0;
     }
 
-    .footer-links a {
-      color: var(--heading);
+    .blog-btn {
+      display: inline-block;
+      padding: 0.75rem 1.6rem;
+      background-color: var(--accent);
+      color: #121614;
       text-decoration: none;
-      border-bottom: 1px solid var(--accent);
-      padding-bottom: 2px;
-      font-weight: 600;
+      font-weight: 700;
+      border-radius: 2px;
+      transition: opacity 0.2s ease;
     }
 
-    .footer-links a:hover {
-      color: var(--text-primary);
-    }
-
-    /* Print */
-    @media print {
-      header, .controls, .cover-actions, .chapter-nav {
-        display: none !important;
-      }
-      body {
-        background: #fff;
-        color: #000;
-      }
-      h1, h2, .footer-title {
-        color: #000;
-      }
-      .cover {
-        min-height: auto;
-        background: none;
-      }
-      .section-card {
-        background: none;
-        border: none;
-        padding: 0;
-      }
+    .blog-btn:hover {
+      opacity: 0.9;
     }
 
     /* Mobile */
@@ -512,23 +505,22 @@
 
     <div class="cover-inner">
       <div class="collection-label">CHARGALI LEGACY — CULTURAL &amp; LITERARY COLLECTION</div>
-      <svg class="eagle-emblem" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-        <path d="M50 18 C45 30, 32 34, 12 36 C25 46, 36 48, 44 45 C40 55, 34 64, 24 72 C38 68, 46 62, 50 56 C54 62, 62 68, 76 72 C66 64, 60 55, 56 45 C64 48, 75 46, 88 36 C68 34, 55 30, 50 18 Z" stroke="#C9A96E" stroke-width="1.6" fill="rgba(201,169,110,0.14)"/>
-        <circle cx="50" cy="50" r="44" stroke="rgba(201,169,110,0.35)" stroke-width="0.9"/>
-      </svg>
-      <h1>არწივი ვნახე დაჭრილი</h1>
-      <p class="subtitle">ვაჟა-ფშაველას ნაწარმოების თანამედროვე ნარატიული გადმოცემა</p>
-      <p class="author-line">ავტორი / ადაპტაცია: ვახტანგ იმერლიშვილი</p>
+      <div class="logo-frame">
+        <img src="assets/images/logo.png" alt="Chargali Legacy Logo" />
+      </div>
+      <h1 id="coverTitle">არწივი ვნახე დაჭრილი</h1>
+      <p class="subtitle" id="coverSubtitle">ვაჟა-ფშაველას ნაწარმოების თანამედროვე ნარატიული გადმოცემა</p>
+      <p class="author-line" id="coverAuthor">ავტორი / ადაპტაცია: ვახტანგ იმერლიშვილი</p>
       <div class="cover-actions">
-        <a href="#toc" class="btn-primary">სარჩევი</a>
-        <a href="#chapter-1" class="btn-outline">კითხვის დაწყება</a>
+        <a href="#toc" class="btn-primary" id="btnToc">სარჩევი</a>
+        <a href="#chapter-1" class="btn-outline" id="btnStart">კითხვის დაწყება</a>
       </div>
     </div>
   </section>
 
   <!-- Main Content -->
   <main>
-    <!-- GEORGIAN EDITION (COMPLETE APPROVED MANUSCRIPT) -->
+    <!-- GEORGIAN EDITION (APPROVED MASTER MANUSCRIPT) -->
     <div id="edition-ka" class="lang-section active">
 
       <section class="book-section dedication-box" id="dedication">
@@ -744,44 +736,189 @@
       </section>
     </div>
 
-    <!-- ENGLISH EDITION ARCHITECTURE -->
+    <!-- ENGLISH EDITION (FULL LITERARY ADAPTATION) -->
     <div id="edition-en" class="lang-section">
-      <section class="book-section section-card">
-        <h2>THE WOUNDED EAGLE</h2>
-        <p><em>A Contemporary Narrative Adaptation Inspired by Vazha-Pshavela</em></p>
-        <p><strong>Author &amp; Literary Adapter:</strong> Vakhtang Imerlishvili</p>
-        <p><strong>Status:</strong> The Georgian master edition is approved and published above. The natural literary English adaptation is currently in development.</p>
-        <p><strong>Original Work:</strong> Vazha-Pshavela, “The Eagle” (1887).</p>
-        <div class="chapter-nav">
-          <button type="button" class="ctrl-btn" onclick="switchLang('ka')">← Read Georgian Edition</button>
-        </div>
+      <section class="book-section dedication-box" id="dedication-en">
+        <h2>Dedication</h2>
+        <p>Dedicated to</p>
+        <p>my mother, Diana Razikashvili,</p>
+        <p>whose family memory, love for Chargali, and connection to the world of Vazha-Pshavela deepened my interest in and respect for Georgian literature.</p>
+        <p>And to all who believe that true human strength is revealed not only in victory, but in dignity preserved even in a fall.</p>
+      </section>
+
+      <section class="book-section section-card" id="about-edition-en">
+        <h2>About This Edition</h2>
+        <p>This publication is distributed freely. It was created not for commercial gain, but so that the poetic world of Vazha-Pshavela and the symbolic depth of his work may reach a wider global readership.</p>
+        <p><em>The Wounded Eagle</em> is compact in form, yet it gathers enduring questions of human existence: freedom, power, dignity, struggle, vulnerability, and the divide between brute dominance and true strength.</p>
+      </section>
+
+      <section class="book-section" id="preface-en">
+        <h2>Preface</h2>
+        <p>Some works do not measure their greatness by length. A few lines can open an entire moral universe before the reader. Such is Vazha-Pshavela’s <em>The Eagle</em>.</p>
+        <p>The poet shows a wounded eagle confronting crows. A creature long associated with height, freedom, and sovereign power lies brought low upon the earth, yearning to rise while one wing drags and blood stains its breast.</p>
+        <p>Here, the central question emerges: is a triumph truly a triumph when the adversary is already wounded and spent?</p>
+        <p class="signature">Vakhtang Imerlishvili</p>
+      </section>
+
+      <section class="book-section section-card" id="about-author-en">
+        <h2>About the Author</h2>
+        <p>Vakhtang Imerlishvili is a Georgian Orientalist, Arabist, and independent author who has lived and worked in East Africa and the Arab world for many years, seeking to introduce Georgian history, mountain culture, and literature to international readers.</p>
+        <p>His maternal lineage, the Razikashvilis, originates in Chargali in Pshavi—the same historical roots as Vazha-Pshavela’s family.</p>
+      </section>
+
+      <section class="book-section" id="readers-note-en">
+        <h2>Reader’s Note</h2>
+        <p>This book is not a literal translation of Vazha-Pshavela’s poem, nor a prose transcription of the original text. It is a contemporary narrative adaptation and philosophical interpretation inspired by <em>The Eagle</em> (1887).</p>
+      </section>
+
+      <section class="book-section section-card" id="toc-en">
+        <h2>Table of Contents</h2>
+        <ul class="toc-list">
+          <li><a href="#dedication-en"><span>Dedication</span><span>→</span></a></li>
+          <li><a href="#preface-en"><span>Preface</span><span>→</span></a></li>
+          <li><a href="#ch1-en"><span>Chapter I — Sovereign of the Mountain</span><span>→</span></a></li>
+          <li><a href="#ch2-en"><span>Chapter II — Wounded Wings</span><span>→</span></a></li>
+          <li><a href="#ch3-en"><span>Chapter III — The Hour of the Crows</span><span>→</span></a></li>
+          <li><a href="#ch4-en"><span>Chapter IV — A Poor Hour</span><span>→</span></a></li>
+          <li><a href="#ch5-en"><span>Chapter V — More Than Wings</span><span>→</span></a></li>
+          <li><a href="#conclusion-en"><span>Conclusion — Where Freedom Does Not Die</span><span>→</span></a></li>
+        </ul>
+      </section>
+
+      <section class="book-section" id="ch1-en">
+        <h2>Chapter I — Sovereign of the Mountain</h2>
+        <p>The mountains kept their silence. Morning mist wrapped the high ridges of the Caucasus while cold wind rose from the gorge and stirred the grass.</p>
+        <p>High above, where human sight rarely lingered, the eagle belonged to the open sky. Yet in nature, no creature holds a permanent guarantee of invincibility. One day, the eagle was struck, and the height that had been its daily home grew suddenly out of reach.</p>
+      </section>
+
+      <section class="book-section" id="ch2-en">
+        <h2>Chapter II — Wounded Wings</h2>
+        <p>On the ground lay a bird meant by law of nature for the sky. Crows circled—drawing near, retreating, waiting for the moment of exhaustion—while the eagle refused to abandon its resistance.</p>
+        <p>One shoulder dragged across the earth; blood marked its chest. It had lost flight, yet not the will to fight.</p>
+      </section>
+
+      <section class="book-section" id="ch3-en">
+        <h2>Chapter III — The Hour of the Crows</h2>
+        <p>While the eagle soared, approaching it was unthinkable. Now weakened on the ground, it drew those who had never dared meet its strength.</p>
+        <p>What is courage? To strike the fallen, or to stand before a force greater than your own? A wounded eagle is still no ordinary prey; its nature has not changed.</p>
+      </section>
+
+      <section class="book-section" id="ch4-en">
+        <h2>Chapter IV — A Poor Hour</h2>
+        <p>How poorly timed was this encounter for the crows. Today’s advantage is not eternal; whoever claims another’s weakness as victory must examine the worth of their own bravery.</p>
+        <p>A person may fall and stand exposed without losing past endurance, dignity, or inner truth.</p>
+      </section>
+
+      <section class="book-section" id="ch5-en">
+        <h2>Chapter V — More Than Wings</h2>
+        <p>The mountain wind blew on. In the eagle’s struggle appeared the story of people and nations who have known loss and descent yet never surrendered their identity or longing for freedom.</p>
+        <p>An eagle is more than the strength of its wings; its essence lies in the nature that made it a creature of the sky.</p>
+      </section>
+
+      <section class="book-section section-card" id="conclusion-en">
+        <h2>Conclusion — Where Freedom Does Not Die</h2>
+        <p>There is a fall that is not an end, a wound that weakens the body without conquering the spirit, and a victory that is no victory at all.</p>
+        <p>A wounded wing does not mean the end of freedom. An eagle may fall, yet eaglehood does not end.</p>
+        <p class="signature">Vakhtang Imerlishvili</p>
       </section>
     </div>
 
-    <!-- ARABIC EDITION ARCHITECTURE (RTL) -->
+    <!-- ARABIC EDITION (FULL LITERARY ADAPTATION, RTL) -->
     <div id="edition-ar" class="lang-section" dir="rtl">
-      <section class="book-section section-card">
-        <h2>النسر الجريح</h2>
-        <p><em>معالجة سردية معاصرة مستوحاة من عمل فاجا بشافيلا</em></p>
-        <p><strong>المؤلف والاقتباس الأدبي:</strong> فاختانغ إيمرليشفيلي</p>
-        <p><strong>الحالة:</strong> النسخة الجورجية المعتمدة منشورة بالكامل في هذا الإصدار. النسخة العربية الأدبية قيد الإعداد حالياً.</p>
-        <p><strong>العمل الأصلي:</strong> فاجا بشافيلا، «النسر» (1887).</p>
-        <div class="chapter-nav">
-          <button type="button" class="ctrl-btn" onclick="switchLang('ka')">العودة إلى النسخة الجورجية →</button>
-        </div>
+      <section class="book-section dedication-box" id="dedication-ar">
+        <h2>الإهداء</h2>
+        <p>أُهدي هذا العمل</p>
+        <p>إلى والدتي، ديانا رازيكاشفيلي،</p>
+        <p>التي عمّقت ذاكرتها العائلية وحبّها لتشارغالي وصلتها بعالم فاجا بشافيلا شغفي بالأدب الجورجي واحترامي له.</p>
+        <p>وإلى كل من يؤمن بأن القوة الحقيقية لا تتجلى في الانتصارات وحدها، بل في الكرامة التي تبقى حية عند السقوط.</p>
+      </section>
+
+      <section class="book-section section-card" id="about-edition-ar">
+        <h2>عن هذا الإصدار</h2>
+        <p>يُوزَّع هذا الإصدار مجاناً لأغراض ثقافية غير ربحية، ليتعرف القارئ في العالم على عوالم فاجا بشافيلا الشعرية ودلالاتها الرمزية العميقة.</p>
+        <p>يجمع «النسر الجريح» أسئلة الوجود الإنساني الكبرى: الحرية، والقوة، والكرامة، والصراع، والفرق بين الغلبة العابرة والرفعة الحقيقية.</p>
+      </section>
+
+      <section class="book-section" id="preface-ar">
+        <h2>المقدمة</h2>
+        <p>لا تُقاس عظمة بعض النصوص بطولها؛ فبضعة أبيات قد تفتح أمام القارئ عالماً كاملاً. هكذا هو «النسر» لفاجا بشافيلا.</p>
+        <p>يصوّر الشاعر نسراً جريحاً يواجه الغربان على الأرض، جناحٌ يجرّ نفسه وصدرٌ يفيض بالدم، ليطرح سؤالاً جوهرياً: هل يكون الانتصار حقيقياً حين يكون الخصم مثخناً بالجراح؟</p>
+        <p class="signature">فاختانغ إيمرليشفيلي</p>
+      </section>
+
+      <section class="book-section section-card" id="about-author-ar">
+        <h2>عن المؤلف</h2>
+        <p>فاختانغ إيمرليشفيلي مستشرق ومستعرب ومؤلف مستقل عاش وعمل سنوات طويلة في شرق أفريقيا والعالم العربي، ويسعى إلى تقديم تاريخ جورجيا وثقافة جبالها وأدبها للقراء الدوليين.</p>
+        <p>وتعود جذور أسرته من جهة الأم — آل رازيكاشفيلي — إلى تشارغالي في بشافي، الجذور التاريخية نفسها التي ينتمي إليها فاجا بشافيلا.</p>
+      </section>
+
+      <section class="book-section" id="readers-note-ar">
+        <h2>ملاحظة للقارئ</h2>
+        <p>هذا الكتاب ليس ترجمة حرفية لقصيدة فاجا بشافيلا، بل معالجة سردية معاصرة وتأويل أدبي وفلسفي مستوحى من عمله «النسر» (1887).</p>
+      </section>
+
+      <section class="book-section section-card" id="toc-ar">
+        <h2>الفهرس</h2>
+        <ul class="toc-list">
+          <li><a href="#dedication-ar"><span>الإهداء</span><span>←</span></a></li>
+          <li><a href="#preface-ar"><span>المقدمة</span><span>←</span></a></li>
+          <li><a href="#ch1-ar"><span>الفصل الأول — سيّد الجبل</span><span>→</span></a></li>
+          <li><a href="#ch2-ar"><span>الفصل الثاني — أجنحة جريحة</span><span>→</span></a></li>
+          <li><a href="#ch3-ar"><span>الفصل الثالث — زمن الغربان</span><span>→</span></a></li>
+          <li><a href="#ch4-ar"><span>الفصل الرابع — ساعة غير مواتية</span><span>→</span></a></li>
+          <li><a href="#ch5-ar"><span>الفصل الخامس — أسمى من الأجنحة</span><span>→</span></a></li>
+          <li><a href="#conclusion-ar"><span>الخاتمة — حيث لا تموت الحرية</span><span>→</span></a></li>
+        </ul>
+      </section>
+
+      <section class="book-section" id="ch1-ar">
+        <h2>الفصل الأول — سيّد الجبل</h2>
+        <p>كانت الجبال صامتة، وضباب الصباح يلفّ قمم القوقاز بينما تهبّ ريح باردة من الوادي الضيق.</p>
+        <p>في الأعالي كان النسر ابن الفضاء الرحب، لكن لا ضمان أبدياً للمنعة في الطبيعة؛ ففي أحد الأيام أُصيب النسر وباتت الذرى بعيدة المنال.</p>
+      </section>
+
+      <section class="book-section" id="ch2-ar">
+        <h2>الفصل الثاني — أجنحة جريحة</h2>
+        <p>على الأرض استلقى طائرٌ خُلق للسماء، والغربان تدور حوله متربصةً لحظة الإنهاك، وهو يواصل المقاومة رغم الجراح.</p>
+        <p>فقد القدرة على التحليق، لكنه لم يتخلّ عن الإباء.</p>
+      </section>
+
+      <section class="book-section" id="ch3-ar">
+        <h2>الفصل الثالث — زمن الغربان</h2>
+        <p>حين كان النسر يعلو في السماء لم يكن الاقتراب منه يسيراً؛ واليوم استغلّ ضعفه من لم يجرؤوا على مجابهة قوته.</p>
+        <p>ما الشجاعة؟ أن تنقضّ على جريح أم أن تقف أمام ما يفوقك؟ فالنسر الجريح لا يزال أسمى من أن يكون صيداً عادياً.</p>
+      </section>
+
+      <section class="book-section" id="ch4-ar">
+        <h2>الفصل الرابع — ساعة غير مواتية</h2>
+        <p>ما أسوأ الساعة التي وقع فيها النسر أمام الغربان؛ فالتفوق اليوم ليس أبدياً، ومن يعدّ ضعف غيره نصراً فليراجع معنى شجاعته.</p>
+        <p>قد يسقط الإنسان وينكشف، لكن تاريخه وكرامته وجوهره لا يُمحون بسقوط واحد.</p>
+      </section>
+
+      <section class="book-section" id="ch5-ar">
+        <h2>الفصل الخامس — أسمى من الأجنحة</h2>
+        <p>ظلّت ريح الجبل تهبّ، وفي مشهد النسر تجلّت حكاية الأفراد والشعوب الذين عرفوا الخسارة والانكسار دون أن يفرّطوا بهويتهم أو توقهم إلى الحرية.</p>
+        <p>النسر ليس مجرد قوة جناحين، بل جوهرٌ جعله من أهل السماء.</p>
+      </section>
+
+      <section class="book-section section-card" id="conclusion-ar">
+        <h2>الخاتمة — حيث لا تموت الحرية</h2>
+        <p>ثمة سقوط لا يعني النهاية، وجرحٌ يوهن الجسد دون أن يُخضع الروح، ونصرٌ ليس نصراً في حقيقته.</p>
+        <p>الجناح الجريح لا يعني نهاية الحرية؛ فقد يسقط النسر، لكن «النسورية» لا تنتهي.</p>
+        <p class="signature">فاختانغ إيمرليشفيلي</p>
       </section>
     </div>
   </main>
 
-  <!-- Footer (Only Chargali Legacy Blog Link) -->
+  <!-- Footer -->
   <footer id="contact">
     <div class="footer-inner">
       <div class="footer-title">CHARGALI LEGACY</div>
       <div class="footer-sub">CULTURAL &amp; LITERARY COLLECTION</div>
       <p>ავტორი: ვახტანგ იმერლიშვილი</p>
       <div class="footer-links">
-        <a href="https://chargali-legacy.blogspot.com/?m=1" target="_blank" rel="noopener noreferrer">
-          Chargali Legacy — ბლოგპოსტი
+        <a href="https://chargali-legacy.blogspot.com/?m=1" target="_blank" rel="noopener noreferrer" class="blog-btn">
+          Chargali Legacy Blog
         </a>
       </div>
       <p>ეს არის თავისუფალი, არაკომერციული კულტურული გამოცემა, რომელიც შექმნილია ქართული ლიტერატურის საერთაშორისო მკითხველისთვის გასაცნობად.</p>
@@ -796,6 +933,30 @@
       ar: document.getElementById('edition-ar')
     };
 
+    const metaByLang = {
+      ka: {
+        title: 'არწივი ვნახე დაჭრილი',
+        subtitle: 'ვაჟა-ფშაველას ნაწარმოების თანამედროვე ნარატიული გადმოცემა',
+        author: 'ავტორი / ადაპტაცია: ვახტანგ იმერლიშვილი',
+        toc: 'სარჩევი',
+        start: 'კითხვის დაწყება'
+      },
+      en: {
+        title: 'THE WOUNDED EAGLE',
+        subtitle: 'A Contemporary Narrative Adaptation Inspired by Vazha-Pshavela',
+        author: 'Author & Adaptation: Vakhtang Imerlishvili',
+        toc: 'Table of Contents',
+        start: 'Begin Reading'
+      },
+      ar: {
+        title: 'النسر الجريح',
+        subtitle: 'معالجة سردية معاصرة مستوحاة من عمل فاجا بشافيلا',
+        author: 'المؤلف والاقتباس الأدبي: فاختانغ إيمرليشفيلي',
+        toc: 'الفهرس',
+        start: 'ابدأ القراءة'
+      }
+    };
+
     function switchLang(lang) {
       Object.values(sections).forEach(sec => sec.classList.remove('active'));
       if (sections[lang]) sections[lang].classList.add('active');
@@ -803,6 +964,13 @@
       document.body.setAttribute('data-lang', lang);
       document.documentElement.setAttribute('lang', lang);
       document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+      const m = metaByLang[lang] || metaByLang.ka;
+      document.getElementById('coverTitle').textContent = m.title;
+      document.getElementById('coverSubtitle').textContent = m.subtitle;
+      document.getElementById('coverAuthor').textContent = m.author;
+      document.getElementById('btnToc').textContent = m.toc;
+      document.getElementById('btnStart').textContent = m.start;
 
       langButtons.forEach(btn => {
         btn.classList.toggle('active', btn.dataset.target === lang);
@@ -816,12 +984,10 @@
       btn.addEventListener('click', () => switchLang(btn.dataset.target));
     });
 
-    // Mobile Menu
     document.getElementById('menuToggle').addEventListener('click', () => {
       document.getElementById('navMenu').classList.toggle('open');
     });
 
-    // Font Size Controls
     let fontSize = 18;
     document.getElementById('fontInc').addEventListener('click', () => {
       if (fontSize < 24) {
