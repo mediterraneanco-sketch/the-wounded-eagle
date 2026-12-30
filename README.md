@@ -6,14 +6,14 @@ Independent multilingual literary edition inspired by **Vazha-Pshavela**'s work 
 - **Cultural Collection:** Chargali Legacy — Cultural & Literary Collection
 - **Dedication:** Diana Razikashvili (დიანა რაზიკაშვილი)
 - **Distribution:** Free, non-commercial cultural publication
-- **Languages:** Georgian (`ka`, approved master manuscript) · English (`en`, full literary adaptation) · Arabic (`ar`, full literary adaptation with RTL support)
+- **Languages:** Georgian (`ka`, approved master manuscript) · English (`en`, literary adaptation) · Arabic (`ar`, literary adaptation with RTL support)
 
 ## Current Edition & Design Details
 
-- **Theme:** Classic dark literary palette (`#171412` primary background, `#201C19` cards, `#EFE9DC` text, `#D4B475` / `#C8A663` antique gold accents).
+- **Theme:** Light literary palette (`#FFFFFF` background, `#F8F6F2` cards, `#1C1917` primary text, `#6E4F1D` / `#8A6526` gold-bronze accents).
 - **Typography:** `Noto Serif Georgian`, `Cormorant Garamond`, and `Amiri` (with RTL switching for Arabic).
 - **Reading Controls:** Language switcher (`ქართული` / `English` / `العربية`), adjustable font size (`A-` / `A+`), responsive mobile menu, Table of Contents anchor links, and chapter navigation.
-- **Logo Asset:** `assets/images/logo.png` with an `onerror` fallback so a missing file does not display a broken image icon.
+- **Logo Asset:** `assets/images/logo.png` with an `onerror` fallback so a missing file hides the frame instead of showing a broken image icon.
 - **Footer Blog Button:** Links to `https://chargali-legacy.blogspot.com/?m=1`.
 
 ## Repository Structure
