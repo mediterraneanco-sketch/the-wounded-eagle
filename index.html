@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ka" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>არწივი ვნახე დაჭრილი | THE WOUNDED EAGLE | النسر الجريح</title>
+  <meta name="description" content="ვაჟა-ფშაველას ნაწარმოების თანამედროვე ნარატიული გადმოცემა — ვახტანგ იმერლიშვილი. Chargali Legacy — თავისუფალი არაკომერციული კულტურული გამოცემა." />
+  <meta property="og:title" content="არწივი ვნახე დაჭრილი | THE WOUNDED EAGLE" />
+  <meta property="og:description" content="ვაჟა-ფშაველას ნაწარმოების თანამედროვე ნარატიული გადმოცემა — ვახტანგ იმერლიშვილი." />
+  <meta property="og:type" content="book" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+Georgian:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-primary: #121614;
+      --bg-secondary: #181E1B;
+      --bg-elevated: #1F2723;
+      --text-primary: #EAE4D8;
+      --text-secondary: #BEB6A7;
+      --heading: #D4B475;
+      --accent: #C9A96E;
+      --border: rgba(201, 169, 110, 0.22);
+      --font-ka: 'Noto Serif Georgian', serif;
+      --font-en: 'Cormorant Garamond', Georgia, serif;
+      --font-ar: 'Amiri', serif;
+      --font-size: 18px;
+      --reading-width: 760px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-ka);
+      font-size: var(--font-size);
+      line-height: 1.9;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body[data-lang="en"] {
+      font-family: var(--font-en);
+      font-size: calc(var(--font-size) + 2px);
+    }
+
+    body[data-lang="ar"] {
+      font-family: var(--font-ar);
+      font-size: calc(var(--font-size) + 2px);
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(18, 22, 20, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--heading);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    nav a,
+    .lang-btn,
+    .ctrl-btn {
+      color: var(--text-primary);
+      text-decoration: none;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    nav a:hover,
+    .lang-btn:hover,
+    .lang-btn.active {
+      color: var(--accent);
+    }
+
+    .lang-btn.active {
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent);
+      color: var(--heading);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--heading);
+      padding: 0.3rem 0.65rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    /* Hero / Cover */
+    .cover {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(201, 169, 110, 0.14), transparent 55%),
+        linear-gradient(180deg, #0D110F 0%, #161D1A 60%, #121614 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .cover-mountains {
+      position: absolute;
+      inset: auto 0 0 0;
+      width: 100%;
+      height: 55%;
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    .cover-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      padding: 2.5rem 2rem;
+      border: 1px solid var(--border);
+      background: rgba(18, 22, 20, 0.68);
+    }
+
+    .collection-label {
+      color: var(--accent);
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .eagle-emblem {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 1.25rem;
+      opacity: 0.92;
+    }
+
+    .cover h1 {
+      color: var(--heading);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    .cover .subtitle {
+      color: var(--text-primary);
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .cover .author-line {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .cover-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.65rem 1.4rem;
+      background-color: var(--accent);
+      color: #121614;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 2px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 0.65rem 1.4rem;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      border-radius: 2px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--heading);
+    }
+
+    /* Main Content */
+    main {
+      max-width: var(--reading-width);
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+    }
+
+    .lang-section {
+      display: none;
+    }
+
+    .lang-section.active {
+      display: block;
+    }
+
+    .book-section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .book-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      padding: 2rem 2.2rem;
+      margin: 1.5rem 0;
+    }
+
+    h2 {
+      color: var(--heading);
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      line-height: 1.35;
+    }
+
+    p {
+      margin-bottom: 1.15rem;
+      color: var(--text-primary);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .dedication-box {
+      text-align: center;
+      font-style: italic;
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .signature {
+      margin-top: 1.75rem;
+      color: var(--heading);
+      font-weight: 600;
+    }
+
+    /* Table of Contents */
+    .toc-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .toc-list a {
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px dashed var(--border);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .toc-list a:hover {
+      color: var(--heading);
+      background: var(--bg-elevated);
+    }
+
+    .lang-switch-inline {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .lang-switch-inline button {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.98rem;
+      text-align: left;
+      cursor: pointer;
+      padding: 0.15rem 0;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Chapter Nav */
+    .chapter-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+
+    .chapter-nav a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .chapter-nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .footer-title {
+      color: var(--heading);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-sub {
+      color: var(--accent);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-links {
+      margin: 1.25rem 0;
+    }
+
+    .footer-links a {
+      color: var(--heading);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Print */
+    @media print {
+      header, .controls, .cover-actions, .chapter-nav {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+      }
+      h1, h2, .footer-title {
+        color: #000;
+      }
+      .cover {
+        min-height: auto;
+        background: none;
+      }
+      .section-card {
+        background: none;
+        border: none;
+        padding: 0;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: inline-block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-secondary);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 1.5rem;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      .section-card {
+        padding: 1.4rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body data-lang="ka">
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">CHARGALI LEGACY</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="მენიუ">☰</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#top">მთავარი გვერდი</a></li>
+          <li><button class="lang-btn active" data-target="ka">ქართული</button></li>
+          <li><button class="lang-btn" data-target="en">English</button></li>
+          <li><button class="lang-btn" data-target="ar">العربية</button></li>
+          <li><a href="#about-author">ავტორის შესახებ</a></li>
+          <li><a href="#contact">კონტაქტი</a></li>
+        </ul>
+      </nav>
+      <div class="controls">
+        <button class="ctrl-btn" id="fontDec" title="შრიფტის შემცირება">A-</button>
+        <button class="ctrl-btn" id="fontInc" title="შრიფტის გაზრდა">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cover -->
+  <section class="cover" id="top">
+    <svg class="cover-mountains" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#222C27" d="M0,224L120,176L260,210L410,120L570,195L720,88L880,175L1030,115L1190,190L1340,145L1440,185L1440,320L0,320Z"></path>
+      <path fill="#18201C" d="M0,260L180,215L340,248L520,165L690,230L860,150L1040,225L1220,175L1440,240L1440,320L0,320Z"></path>
+    </svg>
+
+    <div class="cover-inner">
+      <div class="collection-label">CHARGALI LEGACY — CULTURAL &amp; LITERARY COLLECTION</div>
+      <svg class="eagle-emblem" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <path d="M50 18 C45 30, 32 34, 12 36 C25 46, 36 48, 44 45 C40 55, 34 64, 24 72 C38 68, 46 62, 50 56 C54 62, 62 68, 76 72 C66 64, 60 55, 56 45 C64 48, 75 46, 88 36 C68 34, 55 30, 50 18 Z" stroke="#C9A96E" stroke-width="1.6" fill="rgba(201,169,110,0.14)"/>
+        <circle cx="50" cy="50" r="44" stroke="rgba(201,169,110,0.35)" stroke-width="0.9"/>
+      </svg>
+      <h1>არწივი ვნახე დაჭრილი</h1>
+      <p class="subtitle">ვაჟა-ფშაველას ნაწარმოების თანამედროვე ნარატიული გადმოცემა</p>
+      <p class="author-line">ავტორი / ადაპტაცია: ვახტანგ იმერლიშვილი</p>
+      <div class="cover-actions">
+        <a href="#toc" class="btn-primary">სარჩევი</a>
+        <a href="#chapter-1" class="btn-outline">კითხვის დაწყება</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+    <!-- GEORGIAN EDITION (COMPLETE APPROVED MANUSCRIPT) -->
+    <div id="edition-ka" class="lang-section active">
+
+      <section class="book-section dedication-box" id="dedication">
+        <h2>მიძღვნა</h2>
+        <p>ვუძღვნი</p>
+        <p>ჩემს დედას, დიანა რაზიკაშვილს,</p>
+        <p>რომლის ოჯახურმა მეხსიერებამ, ჩარგლის სიყვარულმა და ვაჟა-ფშაველას სამყაროსთან კავშირმა ქართული ლიტერატურისადმი ჩემი ინტერესი და პატივისცემა გააღრმავა.</p>
+        <p>და ყველას, ვისაც სჯერა, რომ ადამიანის ნამდვილი ძალა მხოლოდ მის გამარჯვებებში კი არა, დაცემის დროსაც შენარჩუნებულ ღირსებაში ვლინდება.</p>
+      </section>
+
+      <section class="book-section section-card" id="about-edition">
+        <h2>ამ გამოცემის შესახებ</h2>
+        <div class="lang-switch-inline">
+          <button type="button" onclick="switchLang('en')">English Version / ინგლისური ვერსია</button>
+          <button type="button" onclick="switchLang('ar')">النسخة العربية / არაბული ვერსია</button>
+        </div>
+        <p>ეს გამოცემა თავისუფლად ვრცელდება.</p>
+        <p>იგი შეიქმნა არა კომერციული მიზნებისთვის, არამედ იმისთვის, რომ ვაჟა-ფშაველას პოეტური სამყარო და მისი ნაწარმოების ღრმა სიმბოლური მნიშვნელობა უფრო ფართოდ გაიცნოს მსოფლიომ.</p>
+        <p>„არწივი ვნახე დაჭრილი“ ერთი შეხედვით მცირე მოცულობის ნაწარმოებია, თუმცა მასში თავმოყრილია ადამიანის არსებობისთვის მნიშვნელოვანი საკითხები: თავისუფლება, ძალა, ღირსება, ბრძოლა, სისუსტე და ის განსხვავება, რომელიც ძლიერებასა და ნამდვილ სიძლიერეს შორის არსებობს.</p>
+        <p>ამ გამოცემის მიზანია, მკითხველს არა მხოლოდ ერთი დაჭრილი ფრინველის ამბავი მოუყვეს, არამედ დააფიქროს იმაზე, თუ რას ნიშნავს იყო ძლიერი მაშინაც, როდესაც ძალა დროებით დაკარგული გაქვს.</p>
+        <p>თუ ეს წიგნი თუნდაც ერთ ადამიანს გაუჩენს სურვილს, აღმოაჩინოს ვაჟა-ფშაველას შემოქმედება, მაშინ გამოცემამ თავისი მთავარი მიზანი უკვე შეასრულა.</p>
+        <p>არა მოგებისთვის, არამედ ქართული ლიტერატურის გასაცნობად.</p>
+        <p>ქართული ლიტერატურის კიდევ ერთი საჩუქარი მსოფლიოს.</p>
+      </section>
+
+      <section class="book-section" id="preface">
+        <h2>წინასიტყვაობა</h2>
+        <p>არსებობს ნაწარმოებები, რომელთა სიდიადე მათ მოცულობაში არ უნდა ვეძებოთ. ზოგჯერ რამდენიმე სტრიქონიც საკმარისია იმისთვის, რომ ავტორმა მკითხველის წინაშე მთელი სამყარო გადაშალოს.</p>
+        <p>ასეთია ვაჟა-ფშაველას „არწივი“.</p>
+        <p>პოეტი გვიჩვენებს დაჭრილ არწივს, რომელიც ყვავ-ყორნებს ებრძვის. ფრინველი, რომელიც ბუნების სამყაროში სიმაღლის, თავისუფლებისა და ძლიერების სიმბოლოდ აღიქმება, ახლა მიწაზეა დაცემული. მას ადგომა სურს, მაგრამ სხეული აღარ ემორჩილება. ერთი ფრთა მიწაზე მიეთრევა, მკერდი კი სისხლით აქვს მოსვრილი.</p>
+        <p>მის ირგვლივ მყოფი ყვავ-ყორნები თითქოს სწორედ იმ მომენტს ელოდნენ, როდესაც ცის ბინადარი დაუძლურდებოდა.</p>
+        <p>მაგრამ ვაჟა-ფშაველასთვის ეს მხოლოდ ბუნების ერთი შემთხვევითი სურათი არ არის.</p>
+        <p>ამ მცირე პოეტურ სურათში გაცილებით დიდი სათქმელი იმალება. დაჭრილი არწივი გვაფიქრებს იმ ადამიანზე, რომელსაც ცხოვრებამ მძიმე დარტყმა მიაყენა, მაგრამ შინაგანად ჯერ კიდევ არ დაუკარგავს საკუთარი ბუნება. გვაფიქრებს ხალხებზე, საზოგადოებებზე და იმ ღირებულებებზე, რომლებიც შეიძლება დროებით დამარცხდნენ, თუმცა მათი არსებობა ერთი მარცხით არ სრულდება.</p>
+        <p>განსაკუთრებით მნიშვნელოვანია პოეტის დამოკიდებულება ყვავ-ყორნების მიმართ. მისი სიტყვები მხოლოდ დაჭრილი არწივის მიმართ თანაგრძნობას არ გამოხატავს. მათში იგრძნობა პროტესტი იმ უსამართლობის წინააღმდეგ, როდესაც სუსტ მდგომარეობაში აღმოჩენილს ისინი ესხმიან თავს, ვინც მის ძლიერებასა და თავისუფლებას ვერ უპირისპირდებოდა.</p>
+        <p>სწორედ აქ ჩნდება ნაწარმოების ერთ-ერთი მთავარი კითხვა: არის თუ არა გამარჯვება ნამდვილი გამარჯვება მაშინ, როდესაც მოწინააღმდეგე უკვე დაჭრილი და დაუძლურებულია?</p>
+        <p>ამ გამოცემის შექმნისას ჩემი მიზანი იყო, ვაჟა-ფშაველას მოკლე, მაგრამ შინაარსობრივად მდიდარი ნაწარმოები თანამედროვე მკითხველისთვის უფრო ვრცელი და ხელმისაწვდომი თხრობით გადმომეცა.</p>
+        <p>პოეტური სახე აქ გადაიქცა მხატვრულ ამბად, ხოლო რამდენიმე სტრიქონში ჩადებული სიმბოლური სათქმელი — უფრო ფართო ფილოსოფიურ მსჯელობად.</p>
+        <p>იმედი მაქვს, ეს წიგნი კიდევ ერთი პატარა ხიდი გახდება ქართულ ლიტერატურასა და მსოფლიოს შორის.</p>
+        <p class="signature">ვახტანგ იმერლიშვილი</p>
+      </section>
+
+      <section class="book-section section-card" id="about-author">
+        <h2>ავტორის შესახებ</h2>
+        <p>ვახტანგ იმერლიშვილი — აღმოსავლეთმცოდნე, არაბისტი და დამოუკიდებელი ავტორია, რომელიც მრავალი წელია ცხოვრობს და საქმიანობს აღმოსავლეთ აფრიკასა და არაბულ სამყაროში.</p>
+        <p>მრავალკულტურულ გარემოში ცხოვრებამ მას გაუღვივა სურვილი, უცხოელი მეგობრებისა და კოლეგებისთვის გაეცნო საქართველო, მისი ისტორია, მთის კულტურა, ტრადიციები და ლიტერატურა.</p>
+        <p>მისი ლიტერატურული ინიციატივები მიზნად ისახავს ქართული კლასიკური ნაწარმოებების თანამედროვე ნარატიული ფორმით გადმოცემას და მათი შინაარსისა და ფილოსოფიური გზავნილების საერთაშორისო მკითხველამდე მიტანას.</p>
+        <p>ავტორის დედულეთის საგვარეულო — რაზიკაშვილები — ფშავის ჩარგლიდან მომდინარეობს და იმავე ისტორიულ ფესვებს უკავშირდება, საიდანაც ვაჟა-ფშაველას ოჯახიც იღებს სათავეს.</p>
+        <p>ეს ოჯახური კავშირი მისთვის განსაკუთრებულ მნიშვნელობას ატარებს და ქართული ლიტერატურული სამყაროსადმი პირად დამოკიდებულებას კიდევ უფრო ამძაფრებს.</p>
+      </section>
+
+      <section class="book-section" id="readers-note">
+        <h2>შენიშვნა მკითხველისთვის</h2>
+        <p>ძვირფასო მკითხველო,</p>
+        <p>ეს წიგნი არ წარმოადგენს ვაჟა-ფშაველას ლექსის სიტყვასიტყვით თარგმანს ან მის ორიგინალურ ტექსტს პროზაული ფორმით გადატანას.</p>
+        <p>იგი არის ნაწარმოების თანამედროვე ნარატიული გადმოცემა და ავტორის ლიტერატურული ინტერპრეტაცია.</p>
+        <p>ვაჟა-ფშაველას ორიგინალური ნაწარმოები მოკლეა და კონკრეტულ სცენას ასახავს. ამ გამოცემაში თხრობა გაფართოებულია გარემოს, მხატვრული დეტალების, სიმბოლური გააზრებისა და ავტორის ფილოსოფიური ხედვის დამატებით.</p>
+        <p>შესაბამისად, წიგნში წარმოდგენილი ზოგიერთი გარემოება, აღწერა, მსჯელობა და დასკვნა წარმოადგენს ვახტანგ იმერლიშვილის ავტორულ შემოქმედებას და არ უნდა ჩაითვალოს ვაჟა-ფშაველას ორიგინალური ტექსტის ნაწილად.</p>
+        <p>ამ გამოცემის მიზანი ორიგინალის ჩანაცვლება კი არა, მისი ხელახლა აღმოჩენისკენ მოწვევაა.</p>
+        <p>თუ ეს წიგნი გაგიჩენთ სურვილს, გაეცნოთ ვაჟა-ფშაველას ნამდვილ „არწივს“ და მის სხვა ნაწარმოებებს, მაშინ მან თავისი მთავარი დანიშნულება შეასრულა.</p>
+        <p><strong>ორიგინალი:</strong> ვაჟა-ფშაველა, „არწივი“, 1887 წელი.</p>
+        <p><strong>ავტორი / ადაპტაცია:</strong> ვახტანგ იმერლიშვილი.</p>
+        <p><strong>ფორმატი:</strong> თანამედროვე ნარატიული გადმოცემა და ლიტერატურული ინტერპრეტაცია.</p>
+      </section>
+
+      <section class="book-section section-card" id="toc">
+        <h2>სარჩევი</h2>
+        <ul class="toc-list">
+          <li><a href="#dedication"><span>მიძღვნა</span><span>→</span></a></li>
+          <li><a href="#about-edition"><span>ამ გამოცემის შესახებ</span><span>→</span></a></li>
+          <li><a href="#preface"><span>წინასიტყვაობა</span><span>→</span></a></li>
+          <li><a href="#about-author"><span>ავტორის შესახებ</span><span>→</span></a></li>
+          <li><a href="#readers-note"><span>შენიშვნა მკითხველისთვის</span><span>→</span></a></li>
+          <li><a href="#chapter-1"><span>თავი I — მთის მბრძანებელი</span><span>→</span></a></li>
+          <li><a href="#chapter-2"><span>თავი II — დაჭრილი ფრთები</span><span>→</span></a></li>
+          <li><a href="#chapter-3"><span>თავი III — ყვავ-ყორნების დრო</span><span>→</span></a></li>
+          <li><a href="#chapter-4"><span>თავი IV — ცუდი დრო</span><span>→</span></a></li>
+          <li><a href="#chapter-5"><span>თავი V — ფრთებზე მეტი</span><span>→</span></a></li>
+          <li><a href="#conclusion"><span>დასკვნა — იქ, სადაც თავისუფლება არ კვდება</span><span>→</span></a></li>
+        </ul>
+      </section>
+
+      <section class="book-section" id="chapter-1">
+        <h2>თავი I — მთის მბრძანებელი</h2>
+        <p>მთები დუმდნენ.</p>
+        <p>კავკასიონის მაღალი ქედები დილის ნისლში გახვეულიყო. კლდეებს შორის მოქცეული ვიწრო ხეობიდან ცივი ქარი ამოდიოდა და მთის ფერდობებზე შეფენილ ბალახს არხევდა. სადღაც შორს მდინარე მიედინებოდა. მისი ხმა კლდეებს ეხეთქებოდა და ხეობაში ექოსავით ვრცელდებოდა.</p>
+        <p>ეს ის სამყაროა, სადაც ბუნებას საკუთარი კანონები აქვს. აქ ყველაფერი თავის ადგილს პოულობს — ძლიერი და სუსტი, სწრაფი და ნელი, ცის ბინადარი და მიწაზე მცხოვრები.</p>
+        <p>მაღლა, იქ, სადაც ადამიანის მზერა ხშირად ვეღარ სწვდება, არწივი დაფრინავდა.</p>
+        <p>ის ამ სივრცის ნაწილი იყო. მისთვის სიმაღლე უცხო არ ყოფილა, ქარი — დაბრკოლება, ხოლო კლდოვანი მწვერვალები — მიუწვდომელი ადგილი. მისი ფრთების ერთი მოქნევაც საკმარისი იყო, რომ ჰაერის ნაკადს აჰყოლოდა და მთის მწვერვალებზე მაღლა ასულიყო.</p>
+        <p>არწივისთვის ცა მხოლოდ სივრცე არ იყო.</p>
+        <p>ეს მისი სამყარო იყო.</p>
+        <p>იქ არ არსებობდა ვიწრო საზღვრები, ბილიკები და დაბრკოლებები. მხოლოდ თავისუფლება, სიშორე და უსასრულო სივრცე, სადაც ფრენა ბუნებრივი მდგომარეობა იყო.</p>
+        <p>მიწიდან შემხედვარე ადამიანს შეიძლება ეფიქრა, რომ ასეთი ფრინველი არასოდეს იღლებოდა, არასოდეს ეშინოდა და ვერაფერი დაამარცხებდა.</p>
+        <p>მაგრამ ბუნებაში არც ყველაზე ძლიერ არსებას აქვს მუდმივი უძლეველობის გარანტია.</p>
+        <p>ერთ დღესაც არწივი დაჭრეს.</p>
+        <p>და ის სიმაღლე, რომელიც აქამდე მისი ყოველდღიური სამყარო იყო, უცებ მიუწვდომელი გახდა.</p>
+        <div class="chapter-nav">
+          <a href="#toc">← სარჩევი</a>
+          <a href="#chapter-2">თავი II →</a>
+        </div>
+      </section>
+
+      <section class="book-section" id="chapter-2">
+        <h2>თავი II — დაჭრილი ფრთები</h2>
+        <p>როდესაც არწივს პირველად შევხედე, მაშინვე მივხვდი, რომ რაღაც უჩვეულო ხდებოდა.</p>
+        <p>მიწაზე იწვა ფრინველი, რომელიც ბუნების კანონით ცას უნდა ეკუთვნოდეს. მისი სხეული დაჭრილი იყო, ფრთები კი ისე აღარ ემორჩილებოდა, როგორც ადრე.</p>
+        <p>მის გარშემო ყვავ-ყორნები ტრიალებდნენ.</p>
+        <p>ისინი ახლოს მოდიოდნენ, შემდეგ ისევ უკან იხევდნენ და თითქოს შესაფერის მომენტს ელოდნენ. არწივი კი, მიუხედავად მდგომარეობისა, მათ წინააღმდეგ ბრძოლას განაგრძობდა.</p>
+        <p>მას ადგომა უნდოდა.</p>
+        <p>ცდილობდა სხეულის წამოწევას, ფრთების გაშლას და ფეხზე დადგომას, მაგრამ ყოველი მცდელობა უშედეგოდ მთავრდებოდა.</p>
+        <p>ერთი მხარი მიწაზე მიეთრეოდა.</p>
+        <p>მკერდზე სისხლის კვალი ეტყობოდა.</p>
+        <p>მისი მოძრაობა უკვე აღარ ჰგავდა იმ თავისუფალ ფრენას, რომლითაც ოდესღაც მთის სივრცეს კვეთდა. ახლა ყოველი მოძრაობა ძალისხმევას მოითხოვდა.</p>
+        <p>მაგრამ ყველაზე მძიმე სანახავი მხოლოდ მისი ჭრილობა არ ყოფილა.</p>
+        <p>ყველაზე მძიმე იყო იმის დანახვა, თუ როგორ ცდილობდა იგი წამოდგომას, მიუხედავად იმისა, რომ სხეული ამის საშუალებას აღარ აძლევდა.</p>
+        <p>მის თვალებში თითქოს ჯერ კიდევ ჩანდა ის სამყარო, საიდანაც იგი ჩამოვარდა.</p>
+        <p>იქ, მაღლა, ქარი ისევ ქროდა. მთები ისევ იდგნენ. ცა ისევ უსასრულო იყო.</p>
+        <p>მაგრამ მისთვის ყველაფერი შეიცვალა.</p>
+        <p>არწივმა დაკარგა ფრენის შესაძლებლობა, თუმცა ბრძოლაზე უარი არ უთქვამს.</p>
+        <p>ეს იყო სურათი, რომელიც უბრალო ბუნებრივ შემთხვევაზე ბევრად მეტს ამბობდა.</p>
+        <div class="chapter-nav">
+          <a href="#chapter-1">← თავი I</a>
+          <a href="#chapter-3">თავი III →</a>
+        </div>
+      </section>
+
+      <section class="book-section" id="chapter-3">
+        <h2>თავი III — ყვავ-ყორნების დრო</h2>
+        <p>ყვავ-ყორნები არწივის გარშემო ტრიალებდნენ.</p>
+        <p>ისინი ხედავდნენ დაჭრილ ფრინველს და გრძნობდნენ, რომ ახლა ის ისეთ მდგომარეობაში აღარ იყო, როგორშიც ადრე ყოფილა.</p>
+        <p>სანამ არწივი ცაში დაფრინავდა, მასთან მიახლოება ადვილი არ იქნებოდა. მისი ფრთების ძალა და სიმაღლე ბუნებრივ უპირატესობას ანიჭებდა. ახლა კი იგი მიწაზე იწვა, დაჭრილი და დასუსტებული.</p>
+        <p>სწორედ ეს მომენტი აღმოჩნდა მათთვის ხელსაყრელი.</p>
+        <p>მაგრამ აქ ჩნდება კითხვა, რომელიც ამ პატარა ამბის მიღმა გაცილებით დიდ მნიშვნელობას იძენს.</p>
+        <p>რა არის სიმამაცე?</p>
+        <p>მხოლოდ იმასთან ბრძოლა, ვინც უკვე დამარცხებულია, თუ იმ ძალის წინააღმდეგ დგომა, რომელსაც შენზე მეტი შესაძლებლობა აქვს?</p>
+        <p>რა ღირს გამარჯვება, როდესაც მოწინააღმდეგეს თავის დაცვა აღარ შეუძლია?</p>
+        <p>ყვავ-ყორნები თითქოს იმით სარგებლობდნენ, რომ არწივს დროებით დაკარგული ჰქონდა თავისი უპირატესობა.</p>
+        <p>მაგრამ მათ შეიძლება ერთი რამ ვერ გაეთვალისწინებინათ: დაჭრილი არწივი ჯერ კიდევ არ იყო ჩვეულებრივი, უმწეო ნადავლი.</p>
+        <p>მისი ბუნება არ შეცვლილა.</p>
+        <p>ის კვლავ ის ფრინველი იყო, რომლის ადგილი ცაშია და რომლის ძალაც მხოლოდ ფრთების მოძრაობით არ განისაზღვრება.</p>
+        <p>სწორედ ამ განსხვავებას ხედავს პოეტი.</p>
+        <p>ვაჟა-ფშაველას სიტყვებში იგრძნობა აღშფოთება, თანაგრძნობა და ერთგვარი სინანული იმის გამო, რომ ასეთი დიდებული ფრინველი სწორედ მაშინ აღმოჩნდა მტრის ხელში, როდესაც თავის დაცვა აღარ შეეძლო.</p>
+        <div class="chapter-nav">
+          <a href="#chapter-2">← თავი II</a>
+          <a href="#chapter-4">თავი IV →</a>
+        </div>
+      </section>
+
+      <section class="book-section" id="chapter-4">
+        <h2>თავი IV — ცუდი დრო</h2>
+        <p>როდესაც ამ სურათს ვუყურებდი, გულში ერთი აზრი გამიჩნდა:</p>
+        <p>რა ცუდ დროს ჩაუვარდათ ეს არწივი ხელში ყვავ-ყორნებს.</p>
+        <p>რამდენად განსხვავებული იქნებოდა ეს შეხვედრა მაშინ, როდესაც იგი ჯერ კიდევ თავისუფლად დაფრინავდა, ფრთებს შლიდა და მთის სივრცეში თავის ძალას ავლენდა.</p>
+        <p>მაშინ მისი დანახვისას ალბათ თავადაც მოერიდებოდნენ.</p>
+        <p>მაშინ არ იქნებოდა ეს თავდაჯერებული სიახლოვე, არც დაჭრილი ფრინველის გარშემო ტრიალი და არც იმედიანი მოლოდინი, რომ მალე საბოლოოდ დაეცემოდა.</p>
+        <p>მაგრამ ახლა ვითარება შეცვლილი იყო.</p>
+        <p>არწივი მიწაზე იწვა.</p>
+        <p>მისი ფრთები დასუსტებული იყო.</p>
+        <p>და სწორედ ამ დროს აღმოჩნდნენ მის გვერდით ისინი, ვინც მის ძლიერებას ვერ უპირისპირდებოდა.</p>
+        <p>პოეტის სიტყვებში იგრძნობა ერთგვარი გაფრთხილებაც.</p>
+        <p>დღევანდელი უპირატესობა მარადიული არ არის. ის, ვინც ახლა დაუცველ მდგომარეობაშია, შესაძლოა ხვალ კვლავ აღიდგინოს ძალა. ხოლო ის, ვინც სხვის სისუსტეს საკუთარ გამარჯვებად მიიჩნევს, უნდა დაფიქრდეს, რას წარმოადგენს მისი სიმამაცე სინამდვილეში.</p>
+        <p>დაჭრილი არწივის ხილვამ კიდევ ერთხელ დამაფიქრა, რამდენად ადვილია ადამიანის განსჯა მისი ყველაზე მძიმე წუთების მიხედვით.</p>
+        <p>ადამიანი შეიძლება დაეცეს, დაკარგოს ძალა, აღმოჩნდეს მარტო და დაუცველი. მაგრამ ეს არ ნიშნავს, რომ მისი წარსული გაქრა, მისი ღირსება დაიკარგა ან მისი ნამდვილი ბუნება შეიცვალა.</p>
+        <p>ზოგჯერ ყველაზე მეტად სწორედ მაშინ ჩანს ადამიანის შინაგანი სახე, როდესაც მას გარეგნული ძალა აღარ შესწევს.</p>
+        <div class="chapter-nav">
+          <a href="#chapter-3">← თავი III</a>
+          <a href="#chapter-5">თავი V →</a>
+        </div>
+      </section>
+
+      <section class="book-section" id="chapter-5">
+        <h2>თავი V — ფრთებზე მეტი</h2>
+        <p>მთის ქარი კვლავ ქროდა.</p>
+        <p>ყვავ-ყორნები ისევ არწივის გარშემო ტრიალებდნენ, ხოლო დაჭრილი ფრინველი კვლავ ცდილობდა წამოდგომას.</p>
+        <p>მე კი მის მდგომარეობაში მხოლოდ დაჭრილ ფრინველს ვეღარ ვხედავდი.</p>
+        <p>მისი სახე თითქოს გაცილებით ფართო ამბავს მიყვებოდა.</p>
+        <p>ვფიქრობდი იმ ადამიანებზე, რომლებმაც ცხოვრებაში დიდი სიმაღლეები დაიპყრეს, ბევრი დაბრკოლება გადალახეს და საკუთარი შესაძლებლობებით სხვების პატივისცემა დაიმსახურეს, მაგრამ ერთ დღესაც მოულოდნელად აღმოჩნდნენ მძიმე მდგომარეობაში.</p>
+        <p>ვფიქრობდი იმ ხალხებზე, რომელთა ისტორიაც ბრძოლით, დანაკარგითა და დაცემით არის სავსე, მაგრამ რომელთაც საკუთარი იდენტობა და თავისუფლების სურვილი არასოდეს დაუკარგავთ.</p>
+        <p>ვფიქრობდი იმ ადამიანებზეც, რომლებიც სხვის სისუსტეს ხედავენ და სწორედ მაშინ ცდილობენ უპირატესობის მოპოვებას.</p>
+        <p>მათ შეიძლება დროებითი გამარჯვება მოიპოვონ, მაგრამ ეს ჯერ კიდევ არ ნიშნავს, რომ ისინი უფრო ძლიერები არიან.</p>
+        <p>არწივი მხოლოდ ფრთების სიძლიერით არ არის არწივი.</p>
+        <p>მისი არსი იმ ბუნებაშია, რომელმაც იგი ცის ბინადრად შექმნა.</p>
+        <p>ამიტომაც არის, რომ დაჭრილი არწივის ხილვა ადამიანში მხოლოდ სიბრალულს არ იწვევს. ის აღფრთოვანებასაც ბადებს, რადგან მის ბრძოლაში რაღაც ისეთი ჩანს, რაც ფიზიკურ ძალას სცილდება.</p>
+        <p>ეს არის სურვილი, არ დანებდე.</p>
+        <p>ეს არის ღირსება, რომელიც გარემოებებზე არ არის დამოკიდებული.</p>
+        <p>ეს არის თავისუფლების შინაგანი განცდა, რომელსაც ერთი ჭრილობა ვერ გააქრობს.</p>
+        <p>და იქნებ სწორედ ამიტომ გვამახსოვრდება ეს პატარა ნაწარმოები ასე ძლიერად.</p>
+        <p>ვაჟა-ფშაველამ რამდენიმე სტრიქონში შეძლო ეჩვენებინა ის, რისთვისაც ზოგჯერ მთელ წიგნებს წერენ.</p>
+        <div class="chapter-nav">
+          <a href="#chapter-4">← თავი IV</a>
+          <a href="#conclusion">დასკვნა →</a>
+        </div>
+      </section>
+
+      <section class="book-section section-card" id="conclusion">
+        <h2>დასკვნა — იქ, სადაც თავისუფლება არ კვდება</h2>
+        <p>არსებობს დაცემა, რომელიც დასასრულს არ ნიშნავს.</p>
+        <p>არსებობს ჭრილობა, რომელიც სხეულს ასუსტებს, მაგრამ სულს ვერ იმორჩილებს.</p>
+        <p>და არსებობს გამარჯვება, რომელიც სინამდვილეში გამარჯვება არ არის.</p>
+        <p>დაჭრილი არწივი შეიძლება ვეღარ აფრინდეს. შეიძლება ვეღარ შეძლოს იმ სიმაღლეზე დაბრუნება, სადაც მთელი ცხოვრება გაატარა. შეიძლება დროებით დაკარგოს ის ძალა, რომელიც ოდესღაც სხვებისგან გამოარჩევდა.</p>
+        <p>მაგრამ მისი ბუნება არ იცვლება.</p>
+        <p>ის არ ხდება ყვავი მხოლოდ იმიტომ, რომ მიწაზე აღმოჩნდა. არ კარგავს საკუთარ არსს მხოლოდ იმიტომ, რომ ვეღარ დაფრინავს.</p>
+        <p>ადამიანის ცხოვრებაშიც ასეა.</p>
+        <p>არ უნდა განსაჯო ადამიანი მხოლოდ იმით, თუ სად დგას დღეს. უნდა გახსოვდეს ის გზაც, რომელიც მან გაიარა, ის სიმაღლეებიც, რომლებიც დაიპყრო და ის ბრძოლებიც, რომლებმაც დღევანდელ მდგომარეობამდე მოიყვანა.</p>
+        <p>ნამდვილი ღირსება ყოველთვის გამარჯვებაში არ ვლინდება. ზოგჯერ ის იმაში ჩანს, რომ ყველაზე მძიმე წუთებშიც არ კარგავ საკუთარ თავს.</p>
+        <p>და თუ ოდესმე ცხოვრებამ დაგვაყენა იმ მდგომარეობაში, როდესაც ფრთების გაშლა აღარ შეგვიძლია, უნდა გვახსოვდეს:</p>
+        <p>დაჭრილი ფრთა თავისუფლების დასასრულს არ ნიშნავს.</p>
+        <p>არწივი შეიძლება დაეცეს, მაგრამ არწივობა არ მთავრდება.</p>
+        <p class="signature">ვახტანგ იმერლიშვილი</p>
+        <div class="chapter-nav">
+          <a href="#chapter-5">← თავი V</a>
+          <a href="#top">დასაწყისი ↑</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ENGLISH EDITION ARCHITECTURE -->
+    <div id="edition-en" class="lang-section">
+      <section class="book-section section-card">
+        <h2>THE WOUNDED EAGLE</h2>
+        <p><em>A Contemporary Narrative Adaptation Inspired by Vazha-Pshavela</em></p>
+        <p><strong>Author &amp; Literary Adapter:</strong> Vakhtang Imerlishvili</p>
+        <p><strong>Status:</strong> The Georgian master edition is approved and published above. The natural literary English adaptation is currently in development.</p>
+        <p><strong>Original Work:</strong> Vazha-Pshavela, “The Eagle” (1887).</p>
+        <div class="chapter-nav">
+          <button type="button" class="ctrl-btn" onclick="switchLang('ka')">← Read Georgian Edition</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ARABIC EDITION ARCHITECTURE (RTL) -->
+    <div id="edition-ar" class="lang-section" dir="rtl">
+      <section class="book-section section-card">
+        <h2>النسر الجريح</h2>
+        <p><em>معالجة سردية معاصرة مستوحاة من عمل فاجا بشافيلا</em></p>
+        <p><strong>المؤلف والاقتباس الأدبي:</strong> فاختانغ إيمرليشفيلي</p>
+        <p><strong>الحالة:</strong> النسخة الجورجية المعتمدة منشورة بالكامل في هذا الإصدار. النسخة العربية الأدبية قيد الإعداد حالياً.</p>
+        <p><strong>العمل الأصلي:</strong> فاجا بشافيلا، «النسر» (1887).</p>
+        <div class="chapter-nav">
+          <button type="button" class="ctrl-btn" onclick="switchLang('ka')">العودة إلى النسخة الجورجية →</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer (Only Chargali Legacy Blog Link) -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div class="footer-title">CHARGALI LEGACY</div>
+      <div class="footer-sub">CULTURAL &amp; LITERARY COLLECTION</div>
+      <p>ავტორი: ვახტანგ იმერლიშვილი</p>
+      <div class="footer-links">
+        <a href="https://chargali-legacy.blogspot.com/?m=1" target="_blank" rel="noopener noreferrer">
+          Chargali Legacy — ბლოგპოსტი
+        </a>
+      </div>
+      <p>ეს არის თავისუფალი, არაკომერციული კულტურული გამოცემა, რომელიც შექმნილია ქართული ლიტერატურის საერთაშორისო მკითხველისთვის გასაცნობად.</p>
+    </div>
+  </footer>
+
+  <script>
+    const langButtons = document.querySelectorAll('.lang-btn');
+    const sections = {
+      ka: document.getElementById('edition-ka'),
+      en: document.getElementById('edition-en'),
+      ar: document.getElementById('edition-ar')
+    };
+
+    function switchLang(lang) {
+      Object.values(sections).forEach(sec => sec.classList.remove('active'));
+      if (sections[lang]) sections[lang].classList.add('active');
+
+      document.body.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+      document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+      langButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === lang);
+      });
+
+      document.getElementById('navMenu').classList.remove('open');
+      window.scrollTo({ top: document.querySelector('main').offsetTop - 70, behavior: 'smooth' });
+    }
+
+    langButtons.forEach(btn => {
+      btn.addEventListener('click', () => switchLang(btn.dataset.target));
+    });
+
+    // Mobile Menu
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      document.getElementById('navMenu').classList.toggle('open');
+    });
+
+    // Font Size Controls
+    let fontSize = 18;
+    document.getElementById('fontInc').addEventListener('click', () => {
+      if (fontSize < 24) {
+        fontSize += 1;
+        document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+      }
+    });
+    document.getElementById('fontDec').addEventListener('click', () => {
+      if (fontSize > 14) {
+        fontSize -= 1;
+        document.documentElement.style.setProperty('--font-size', fontSize + 'px');
+      }
+    });
+  </script>
+</body>
+</html>
