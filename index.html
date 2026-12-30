@@ -14,14 +14,14 @@
 
   <style>
     :root {
-      --bg-primary: #121614;
-      --bg-secondary: #181E1B;
-      --bg-elevated: #1F2723;
-      --text-primary: #EAE4D8;
-      --text-secondary: #BEB6A7;
+      --bg-primary: #171412;
+      --bg-secondary: #201C19;
+      --bg-elevated: #28231F;
+      --text-primary: #EFE9DC;
+      --text-secondary: #C5B9A5;
       --heading: #D4B475;
-      --accent: #C9A96E;
-      --border: rgba(201, 169, 110, 0.22);
+      --accent: #C8A663;
+      --border: rgba(200, 166, 99, 0.25);
       --font-ka: 'Noto Serif Georgian', serif;
       --font-en: 'Cormorant Garamond', Georgia, serif;
       --font-ar: 'Amiri', serif;
@@ -63,7 +63,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(18, 22, 20, 0.94);
+      background: rgba(23, 20, 18, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -158,8 +158,8 @@
       text-align: center;
       padding: 4rem 1.5rem;
       background:
-        radial-gradient(circle at 50% 25%, rgba(201, 169, 110, 0.14), transparent 55%),
-        linear-gradient(180deg, #0D110F 0%, #161D1A 60%, #121614 100%);
+        radial-gradient(circle at 50% 22%, rgba(200, 166, 99, 0.14), transparent 58%),
+        linear-gradient(180deg, #110E0C 0%, #1D1916 62%, #171412 100%);
       border-bottom: 1px solid var(--border);
       overflow: hidden;
     }
@@ -169,7 +169,7 @@
       inset: auto 0 0 0;
       width: 100%;
       height: 55%;
-      opacity: 0.32;
+      opacity: 0.28;
       pointer-events: none;
     }
 
@@ -179,7 +179,7 @@
       max-width: 820px;
       padding: 2.5rem 2rem;
       border: 1px solid var(--border);
-      background: rgba(18, 22, 20, 0.68);
+      background: rgba(23, 20, 18, 0.78);
     }
 
     .collection-label {
@@ -242,7 +242,7 @@
       display: inline-block;
       padding: 0.65rem 1.4rem;
       background-color: var(--accent);
-      color: #121614;
+      color: #171412;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.9rem;
@@ -432,7 +432,7 @@
       display: inline-block;
       padding: 0.75rem 1.6rem;
       background-color: var(--accent);
-      color: #121614;
+      color: #171412;
       text-decoration: none;
       font-weight: 700;
       border-radius: 2px;
@@ -499,14 +499,18 @@
   <!-- Cover -->
   <section class="cover" id="top">
     <svg class="cover-mountains" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="#222C27" d="M0,224L120,176L260,210L410,120L570,195L720,88L880,175L1030,115L1190,190L1340,145L1440,185L1440,320L0,320Z"></path>
-      <path fill="#18201C" d="M0,260L180,215L340,248L520,165L690,230L860,150L1040,225L1220,175L1440,240L1440,320L0,320Z"></path>
+      <path fill="#332B24" d="M0,224L120,176L260,210L410,120L570,195L720,88L880,175L1030,115L1190,190L1340,145L1440,185L1440,320L0,320Z"></path>
+      <path fill="#231D18" d="M0,260L180,215L340,248L520,165L690,230L860,150L1040,225L1220,175L1440,240L1440,320L0,320Z"></path>
     </svg>
 
     <div class="cover-inner">
       <div class="collection-label">CHARGALI LEGACY — CULTURAL &amp; LITERARY COLLECTION</div>
       <div class="logo-frame">
-        <img src="assets/images/logo.png" alt="Chargali Legacy Logo" />
+        <img
+          src="assets/images/logo.png"
+          alt="Chargali Legacy Logo"
+          onerror="this.parentElement.style.display='none';"
+        />
       </div>
       <h1 id="coverTitle">არწივი ვნახე დაჭრილი</h1>
       <p class="subtitle" id="coverSubtitle">ვაჟა-ფშაველას ნაწარმოების თანამედროვე ნარატიული გადმოცემა</p>
@@ -860,8 +864,8 @@
       <section class="book-section section-card" id="toc-ar">
         <h2>الفهرس</h2>
         <ul class="toc-list">
-          <li><a href="#dedication-ar"><span>الإهداء</span><span>←</span></a></li>
-          <li><a href="#preface-ar"><span>المقدمة</span><span>←</span></a></li>
+          <li><a href="#dedication-ar"><span>الإهداء</span><span>→</span></a></li>
+          <li><a href="#preface-ar"><span>المقدمة</span><span>→</span></a></li>
           <li><a href="#ch1-ar"><span>الفصل الأول — سيّد الجبل</span><span>→</span></a></li>
           <li><a href="#ch2-ar"><span>الفصل الثاني — أجنحة جريحة</span><span>→</span></a></li>
           <li><a href="#ch3-ar"><span>الفصل الثالث — زمن الغربان</span><span>→</span></a></li>
