@@ -6,16 +6,15 @@ Independent multilingual literary edition inspired by **Vazha-Pshavela**'s work 
 - **Cultural Collection:** Chargali Legacy — Cultural & Literary Collection
 - **Dedication:** Diana Razikashvili (დიანა რაზიკაშვილი)
 - **Distribution:** Free, non-commercial cultural publication
-- **Languages:** Georgian (`ka`, approved master edition) · English (`en`, in development) · Arabic (`ar`, RTL architecture in development)
+- **Languages:** Georgian (`ka`, approved master manuscript) · English (`en`, full literary adaptation) · Arabic (`ar`, full literary adaptation with RTL support)
 
-## Project Scope & Current State
+## Current Edition & Design Details
 
-This publication is designed as a standalone, book-like digital edition separate from any existing ecosystem hub.
-
-- **Theme:** Dark literary palette (`#121614` primary background, `#181E1B` secondary cards, `#EAE4D8` warm ivory/off-white text, `#D4B475` / `#C9A96E` antique gold accents).
-- **Typography:** `Noto Serif Georgian`, `Cormorant Garamond`, and `Amiri` (with RTL support for Arabic).
+- **Theme:** Dark literary palette (`#121614` background, `#181E1B` elevated cards, `#EAE4D8` text, `#D4B475` / `#C9A96E` antique gold accents).
+- **Typography:** `Noto Serif Georgian`, `Cormorant Garamond`, and `Amiri` (with RTL switching for Arabic).
 - **Reading Controls:** Language switcher (`ქართული` / `English` / `العربية`), adjustable font size (`A-` / `A+`), responsive mobile menu, Table of Contents anchor links, and chapter navigation.
-- **Footer Link:** Points to the Chargali Legacy blog (`https://chargali-legacy.blogspot.com/?m=1`).
+- **Logo Asset:** `assets/images/logo.png` (upload your chosen logo image to this path; note that the earlier screenshot upload is not a logo file).
+- **Footer Blog Button:** Links to `https://chargali-legacy.blogspot.com/?m=1`.
 
 ## Repository Structure
 
@@ -26,20 +25,6 @@ the-wounded-eagle/
 ├── robots.txt
 ├── sitemap.xml
 ├── README.md
-├── ka/
-│   └── index.html
-├── en/
-│   └── index.html
-├── ar/
-│   └── index.html
 └── assets/
-    ├── css/
-    │   ├── style.css
-    │   └── responsive.css
-    ├── js/
-    │   ├── main.js
-    │   └── language.js
     └── images/
-        ├── eagle-cover.webp
-        ├── eagle-mountain.webp
-        └── favicon.png
+        └── logo.png
