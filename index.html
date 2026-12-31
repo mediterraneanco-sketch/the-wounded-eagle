@@ -394,7 +394,8 @@
       margin-bottom: 1.25rem;
     }
 
-    .lang-switch-inline button {
+    .lang-switch-inline button,
+    .lang-switch-inline a {
       background: none;
       border: none;
       color: var(--accent);
@@ -529,6 +530,7 @@
           <li><button class="lang-btn active" data-target="ka">ქართული</button></li>
           <li><button class="lang-btn" data-target="en">English</button></li>
           <li><button class="lang-btn" data-target="ar">العربية</button></li>
+          <li><a href="swahili-track.html" id="navSwahiliLink">სუაჰილის მიმართულება</a></li>
           <li><a href="#about-author">ავტორის შესახებ</a></li>
           <li><a href="#contact">კონტაქტი</a></li>
         </ul>
@@ -584,6 +586,7 @@
         <div class="lang-switch-inline">
           <button type="button" onclick="switchLang('en')">English Version / ინგლისური ვერსია</button>
           <button type="button" onclick="switchLang('ar')">النسخة العربية / არაბული ვერსია</button>
+          <a href="swahili-track.html">Kiswahili (Toleo Kamili) / სუაჰილის მიმართულება</a>
         </div>
         <p>ეს გამოცემა თავისუფლად ვრცელდება.</p>
         <p>იგი შეიქმნა არა კომერციული მიზნებისთვის, არამედ იმისთვის, რომ ვაჟა-ფშაველას პოეტური სამყარო და მისი ნაწარმოების ღრმა სიმბოლური მნიშვნელობა უფრო ფართოდ გაიცნოს მსოფლიომ.</p>
@@ -663,6 +666,7 @@
           <li><a href="#chapter-4"><span>თავი IV — ცუდი დრო</span><span>→</span></a></li>
           <li><a href="#chapter-5"><span>თავი V — ფრთებზე მეტი</span><span>→</span></a></li>
           <li><a href="#conclusion"><span>დასკვნა — იქ, სადაც თავისუფლება არ კვდება</span><span>→</span></a></li>
+          <li><a href="swahili-track.html"><span>სუაჰილის მიმართულება (Faith Cherono)</span><span>→</span></a></li>
         </ul>
       </section>
 
@@ -804,6 +808,7 @@ Spread out, scattered across the field!</div>
           <li><a href="#ch4-en"><span>Chapter IV — A Poor Hour</span><span>→</span></a></li>
           <li><a href="#ch5-en"><span>Chapter V — More Than Wings</span><span>→</span></a></li>
           <li><a href="#conclusion-en"><span>Conclusion — Where Freedom Does Not Die</span><span>→</span></a></li>
+          <li><a href="swahili-track.html"><span>Swahili Track (Faith Cherono)</span><span>→</span></a></li>
         </ul>
       </section>
 
@@ -909,6 +914,7 @@ Spread out, scattered across the field!</div>
           <li><a href="#ch4-ar"><span>الفصل الرابع — ساعة غير مواتية</span><span>→</span></a></li>
           <li><a href="#ch5-ar"><span>الفصل الخامس — أسمى من الأجنحة</span><span>→</span></a></li>
           <li><a href="#conclusion-ar"><span>الخاتمة — حيث لا تموت الحرية</span><span>→</span></a></li>
+          <li><a href="swahili-track.html"><span>المسار السواحيلي (Faith Cherono)</span><span>→</span></a></li>
         </ul>
       </section>
 
@@ -981,21 +987,24 @@ Spread out, scattered across the field!</div>
         subtitle: 'ვაჟა-ფშაველას ნაწარმოების თანამედროვე ნარატიული გადმოცემა',
         author: 'ავტორი / ადაპტაცია: ვახტანგ იმერლიშვილი',
         toc: 'სარჩევი',
-        start: 'კითხვის დაწყება'
+        start: 'კითხვის დაწყება',
+        swahiliNav: 'სუაჰილის მიმართულება'
       },
       en: {
         title: 'THE WOUNDED EAGLE',
         subtitle: 'A Contemporary Narrative Adaptation Inspired by Vazha-Pshavela',
         author: 'Author & Adaptation: Vakhtang Imerlishvili',
         toc: 'Table of Contents',
-        start: 'Begin Reading'
+        start: 'Begin Reading',
+        swahiliNav: 'Swahili Track'
       },
       ar: {
         title: 'النسر الجريح',
         subtitle: 'معالجة سردية معاصرة مستوحاة من عمل فاجا بشافيلا',
         author: 'المؤلف والاقتباس الأدبي: فاختانغ إيمرليشفيلي',
         toc: 'الفهرس',
-        start: 'ابدأ القراءة'
+        start: 'ابدأ القراءة',
+        swahiliNav: 'المسار السواحيلي'
       }
     };
 
@@ -1013,6 +1022,8 @@ Spread out, scattered across the field!</div>
       document.getElementById('coverAuthor').textContent = m.author;
       document.getElementById('btnToc').textContent = m.toc;
       document.getElementById('btnStart').textContent = m.start;
+      const swNav = document.getElementById('navSwahiliLink');
+      if (swNav) swNav.textContent = m.swahiliNav;
 
       langButtons.forEach(btn => {
         btn.classList.toggle('active', btn.dataset.target === lang);
