@@ -38,15 +38,8 @@
       --reading-width: 760px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg-primary);
@@ -92,8 +85,7 @@
       flex-wrap: wrap;
     }
 
-    nav a,
-    .ctrl-btn {
+    nav a, .ctrl-btn {
       color: var(--dark-text);
       text-decoration: none;
       background: none;
@@ -104,16 +96,9 @@
       transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    nav a:hover,
-    nav a.active {
-      color: var(--dark-gold);
-    }
+    nav a:hover, nav a.active { color: var(--dark-gold); }
 
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-    }
+    .controls { display: flex; align-items: center; gap: 0.45rem; }
 
     .ctrl-btn {
       border: 1px solid var(--dark-border);
@@ -123,10 +108,7 @@
       color: var(--dark-muted);
     }
 
-    .ctrl-btn:hover {
-      border-color: var(--dark-gold);
-      color: var(--dark-gold);
-    }
+    .ctrl-btn:hover { border-color: var(--dark-gold); color: var(--dark-gold); }
 
     .menu-toggle {
       display: none;
@@ -194,12 +176,7 @@
       justify-content: center;
     }
 
-    .logo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .logo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .cover h1 {
       color: var(--dark-gold);
@@ -209,25 +186,9 @@
       margin-bottom: 0.75rem;
     }
 
-    .cover .subtitle {
-      color: var(--dark-text);
-      font-size: clamp(1rem, 2.2vw, 1.25rem);
-      margin-bottom: 1.5rem;
-      font-weight: 400;
-    }
-
-    .cover .author-line {
-      color: var(--dark-muted);
-      font-size: 0.98rem;
-      margin-bottom: 1.75rem;
-    }
-
-    .cover-actions {
-      display: flex;
-      justify-content: center;
-      gap: 0.85rem;
-      flex-wrap: wrap;
-    }
+    .cover .subtitle { color: var(--dark-text); font-size: clamp(1rem, 2.2vw, 1.25rem); margin-bottom: 1.5rem; }
+    .cover .author-line { color: var(--dark-muted); font-size: 0.98rem; margin-bottom: 1.75rem; }
+    .cover-actions { display: flex; justify-content: center; gap: 0.85rem; flex-wrap: wrap; }
 
     .btn-primary {
       display: inline-block;
@@ -238,11 +199,6 @@
       font-weight: 700;
       font-size: 0.9rem;
       border-radius: 2px;
-      transition: opacity 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.9;
     }
 
     .btn-outline {
@@ -253,18 +209,10 @@
       text-decoration: none;
       font-size: 0.9rem;
       border-radius: 2px;
-      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
-      background: transparent;
-      cursor: pointer;
-      font-family: inherit;
     }
 
-    .btn-outline:hover {
-      border-color: var(--dark-gold);
-      color: var(--dark-gold);
-    }
+    main { max-width: var(--reading-width); margin: 0 auto; padding: 3.5rem 1.5rem 5rem; }
 
-    /* Parallel translation bar on light background */
     .compare-bar {
       background: var(--bg-secondary);
       border: 1px solid var(--border);
@@ -277,17 +225,8 @@
       gap: 0.75rem;
     }
 
-    .compare-title {
-      font-weight: 700;
-      color: var(--heading);
-      font-size: 0.98rem;
-    }
-
-    .compare-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
+    .compare-title { font-weight: 700; color: var(--heading); font-size: 0.98rem; }
+    .compare-buttons { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     .compare-btn {
       padding: 0.42rem 0.9rem;
@@ -299,41 +238,32 @@
       font-weight: 600;
       cursor: pointer;
       border-radius: 2px;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .compare-btn:hover,
-    .compare-btn.active {
-      background: var(--heading);
-      color: #FFFFFF;
-    }
+    .compare-btn:hover, .compare-btn.active { background: var(--heading); color: #FFFFFF; }
 
     .translation-note {
       display: none;
-      margin-top: 1.1rem;
-      padding: 0.95rem 1.15rem;
+      margin-top: 1.15rem;
+      padding: 1.15rem 1.35rem;
       background: var(--bg-elevated);
       border-left: 3px solid var(--accent);
-      color: var(--text-secondary);
+      color: var(--text-primary);
       font-style: normal;
-      font-size: 0.94rem;
-      line-height: 1.75;
+      font-size: 0.96rem;
+      line-height: 1.85;
     }
+
+    .translation-note p { margin-bottom: 0.85rem; }
+    .translation-note p:last-child { margin-bottom: 0; }
+    .translation-note .poem-ref { white-space: pre-line; font-style: italic; }
 
     body[data-compare="ka"] .translation-note[data-lang="ka"],
     body[data-compare="en"] .translation-note[data-lang="en"],
-    body[data-compare="ar"] .translation-note[data-lang="ar"] {
-      display: block;
-    }
+    body[data-compare="ar"] .translation-note[data-lang="ar"] { display: block; }
 
-    .translation-note[data-lang="ka"] {
-      font-family: var(--font-ka);
-    }
-
-    .translation-note[data-lang="en"] {
-      font-family: var(--font-sw);
-    }
-
+    .translation-note[data-lang="ka"] { font-family: var(--font-ka); text-align: left; }
+    .translation-note[data-lang="en"] { font-family: var(--font-sw); text-align: left; }
     .translation-note[data-lang="ar"] {
       font-family: var(--font-ar);
       direction: rtl;
@@ -342,81 +272,20 @@
       border-right: 3px solid var(--accent);
     }
 
-    .translation-badge {
-      display: inline-block;
-      font-weight: 700;
-      color: var(--heading);
-      margin-bottom: 0.3rem;
-    }
+    .translation-badge { display: block; font-weight: 700; color: var(--heading); margin-bottom: 0.55rem; }
 
-    main {
-      max-width: var(--reading-width);
-      margin: 0 auto;
-      padding: 3.5rem 1.5rem 5rem;
-    }
+    .book-section { padding: 2.5rem 0; border-bottom: 1px solid var(--border); scroll-margin-top: 80px; }
+    .book-section:last-of-type { border-bottom: none; }
+    .section-card { background: var(--bg-secondary); border: 1px solid var(--border); padding: 2rem 2.2rem; margin: 1.5rem 0; }
+    .poem-box { background: var(--bg-secondary); border: 1px solid var(--border); padding: 1.75rem 2rem; font-style: italic; white-space: pre-line; }
 
-    .book-section {
-      padding: 2.5rem 0;
-      border-bottom: 1px solid var(--border);
-      scroll-margin-top: 80px;
-    }
+    h2 { color: var(--heading); font-size: clamp(1.45rem, 3vw, 1.95rem); font-weight: 700; margin-bottom: 1.25rem; line-height: 1.35; }
+    p { margin-bottom: 1.15rem; color: var(--text-primary); }
+    p:last-child { margin-bottom: 0; }
+    .dedication-box { text-align: center; font-style: italic; padding: 2.5rem 1.5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .signature { margin-top: 1.75rem; color: var(--heading); font-weight: 600; }
 
-    .book-section:last-of-type {
-      border-bottom: none;
-    }
-
-    .section-card {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      padding: 2rem 2.2rem;
-      margin: 1.5rem 0;
-    }
-
-    .poem-box {
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      padding: 1.75rem 2rem;
-      font-style: italic;
-      white-space: pre-line;
-    }
-
-    h2 {
-      color: var(--heading);
-      font-size: clamp(1.45rem, 3vw, 1.95rem);
-      font-weight: 700;
-      margin-bottom: 1.25rem;
-      line-height: 1.35;
-    }
-
-    p {
-      margin-bottom: 1.15rem;
-      color: var(--text-primary);
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    .dedication-box {
-      text-align: center;
-      font-style: italic;
-      padding: 2.5rem 1.5rem;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .signature {
-      margin-top: 1.75rem;
-      color: var(--heading);
-      font-weight: 600;
-    }
-
-    .toc-list {
-      list-style: none;
-      display: grid;
-      gap: 0.55rem;
-    }
-
+    .toc-list { list-style: none; display: grid; gap: 0.55rem; }
     .toc-list a {
       color: var(--text-primary);
       text-decoration: none;
@@ -424,13 +293,8 @@
       justify-content: space-between;
       padding: 0.45rem 0.65rem;
       border-bottom: 1px dashed var(--border);
-      transition: color 0.2s ease, background 0.2s ease;
     }
-
-    .toc-list a:hover {
-      color: var(--heading);
-      background: var(--bg-elevated);
-    }
+    .toc-list a:hover { color: var(--heading); background: var(--bg-elevated); }
 
     .chapter-nav {
       display: flex;
@@ -441,79 +305,19 @@
       border-top: 1px dashed var(--border);
       font-size: 0.9rem;
     }
+    .chapter-nav a { color: var(--accent); text-decoration: none; }
+    .chapter-nav a:hover { text-decoration: underline; }
 
-    .chapter-nav a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .chapter-nav a:hover {
-      text-decoration: underline;
-    }
-
-    footer {
-      background: var(--bg-secondary);
-      border-top: 1px solid var(--border);
-      padding: 3rem 1.5rem;
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 0.92rem;
-    }
-
-    .footer-inner {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
-    .footer-title {
-      color: var(--heading);
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      font-size: 1rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .footer-sub {
-      color: var(--accent);
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      margin-bottom: 1.25rem;
-    }
-
-    .footer-mail {
-      color: var(--heading);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .footer-mail:hover {
-      text-decoration: underline;
-    }
-
-    .footer-links {
-      margin: 1.5rem 0;
-    }
-
-    .blog-btn {
-      display: inline-block;
-      padding: 0.75rem 1.6rem;
-      background-color: var(--heading);
-      color: #FFFFFF;
-      text-decoration: none;
-      font-weight: 700;
-      border-radius: 2px;
-      transition: opacity 0.2s ease;
-    }
-
-    .blog-btn:hover {
-      opacity: 0.92;
-    }
+    footer { background: var(--bg-secondary); border-top: 1px solid var(--border); padding: 3rem 1.5rem; text-align: center; color: var(--text-secondary); font-size: 0.92rem; }
+    .footer-inner { max-width: 780px; margin: 0 auto; }
+    .footer-title { color: var(--heading); font-weight: 700; letter-spacing: 0.14em; font-size: 1rem; margin-bottom: 0.25rem; }
+    .footer-sub { color: var(--accent); font-size: 0.8rem; letter-spacing: 0.12em; margin-bottom: 1.25rem; }
+    .footer-mail { color: var(--heading); text-decoration: none; font-weight: 600; }
+    .footer-links { margin: 1.5rem 0; }
+    .blog-btn { display: inline-block; padding: 0.75rem 1.6rem; background-color: var(--heading); color: #FFFFFF; text-decoration: none; font-weight: 700; border-radius: 2px; }
 
     @media (max-width: 768px) {
-      .menu-toggle {
-        display: inline-block;
-      }
-
+      .menu-toggle { display: inline-block; }
       nav ul {
         display: none;
         flex-direction: column;
@@ -526,21 +330,13 @@
         border-bottom: 1px solid var(--dark-border);
         padding: 1rem 1.5rem;
       }
-
-      nav ul.open {
-        display: flex;
-      }
-
-      .section-card,
-      .poem-box {
-        padding: 1.4rem 1.2rem;
-      }
+      nav ul.open { display: flex; }
+      .section-card, .poem-box { padding: 1.4rem 1.2rem; }
     }
   </style>
 </head>
 <body data-compare="none">
 
-  <!-- Header -->
   <header>
     <div class="nav-container">
       <a href="index.html" class="brand">CHARGALI LEGACY</a>
@@ -561,7 +357,6 @@
     </div>
   </header>
 
-  <!-- Cover -->
   <section class="cover" id="top">
     <svg class="cover-mountains" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
       <path fill="#C5B9A5" d="M0,224L120,176L260,210L410,120L570,195L720,88L880,175L1030,115L1190,190L1340,145L1440,185L1440,320L0,320Z"></path>
@@ -571,11 +366,7 @@
     <div class="cover-inner">
       <div class="collection-label">CHARGALI LEGACY — MKUSANYIKO WA KITAMADUNI NA KIFASIHI</div>
       <div class="logo-frame">
-        <img
-          src="file_00000000b1789211af81d36f49521e38.png"
-          alt="Nembo ya Chargali Legacy"
-          onerror="this.parentElement.style.display='none';"
-        />
+        <img src="file_00000000b1789211af81d36f49521e38.png" alt="Nembo ya Chargali Legacy" onerror="this.parentElement.style.display='none';" />
       </div>
       <h1>Tai Aliyejeruhiwa</h1>
       <p class="subtitle">Usimulizi wa kisasa wa kazi ya Vazha-Pshavela</p>
@@ -587,10 +378,9 @@
     </div>
   </section>
 
-  <!-- Main Content -->
   <main>
     <div class="compare-bar" role="region" aria-label="Translation reference switcher">
-      <div class="compare-title">Tafsiri ya kulinganisha / თარგმანით შედარება / Parallel Translation:</div>
+      <div class="compare-title">Tafsiri kamili ya kulinganisha / სრული თარგმანით შედარება:</div>
       <div class="compare-buttons">
         <button type="button" class="compare-btn active" data-compare="none">Kiswahili Only</button>
         <button type="button" class="compare-btn" data-compare="ka">+ ქართული</button>
@@ -607,17 +397,21 @@
         <p>kwa mama yangu, Diana Razikashvili,</p>
         <p>ambaye kumbukumbu ya familia yake, upendo wake kwa Chargali, na uhusiano wake na ulimwengu wa Vazha-Pshavela vilikuza shauku na heshima yangu kwa fasihi ya Kigeorgia.</p>
         <p>Na kwa kila mtu anayeamini kuwa nguvu halisi ya binadamu haidhihiriki katika ushindi wake pekee, bali pia katika heshima iliyohifadhiwa hata wakati wa kuanguka.</p>
+
         <div class="translation-note" data-lang="ka">
-          <div class="translation-badge">მიძღვნა (ქართული):</div>
-          ვუძღვნი დედაჩემს, დიანა რაზიკაშვილს, და ყველას, ვისაც სჯერა, რომ ნამდვილი ძალა დაცემის დროს შენარჩუნებულ ღირსებაში ვლინდება.
+          <div class="translation-badge">მიძღვნა (სრული ქართული):</div>
+          <p>ვუძღვნი ჩემს დედას, დიანა რაზიკაშვილს, რომლის ოჯახურმა მეხსიერებამ, ჩარგლის სიყვარულმა და ვაჟა-ფშაველას სამყაროსთან კავშირმა ქართული ლიტერატურისადმი ჩემი ინტერესი და პატივისცემა გააღრმავა.</p>
+          <p>და ყველას, ვისაც სჯერა, რომ ადამიანის ნამდვილი ძალა მხოლოდ მის გამარჯვებებში კი არა, დაცემის დროსაც შენარჩუნებულ ღირსებაში ვლინდება.</p>
         </div>
         <div class="translation-note" data-lang="en">
-          <div class="translation-badge">Dedication (English):</div>
-          Dedicated to my mother, Diana Razikashvili, and to all who believe true strength is revealed in dignity preserved even in a fall.
+          <div class="translation-badge">Dedication (Full English):</div>
+          <p>Dedicated to my mother, Diana Razikashvili, whose family memory, love for Chargali, and connection to the world of Vazha-Pshavela deepened my interest in and respect for Georgian literature.</p>
+          <p>And to all who believe that true human strength is revealed not only in victory, but in dignity preserved even in a fall.</p>
         </div>
         <div class="translation-note" data-lang="ar">
-          <div class="translation-badge">الإهداء (العربية):</div>
-          أُهدي هذا العمل إلى والدتي ديانا رازيكاشفيلي، وإلى كل من يؤمن بأن القوة الحقيقية تتجلى في الكرامة عند السقوط.
+          <div class="translation-badge">الإهداء (العربية الكاملة):</div>
+          <p>أُهدي هذا العمل إلى والدتي، ديانا رازيكاشفيلي، التي عمّقت ذاكرتها العائلية وحبّها لتشارغالي وصلتها بعالم فاجا بشافيلا شغفي بالأدب الجورجي واحترامي له.</p>
+          <p>وإلى كل من يؤمن بأن القوة الحقيقية لا تتجلى في الانتصارات وحدها، بل في الكرامة التي تبقى حية عند السقوط.</p>
         </div>
       </section>
 
@@ -630,17 +424,23 @@
         <p>Ikiwa kitabu hiki kitamwamsha hata mtu mmoja hamu ya kugundua kazi za Vazha-Pshavela, basi toleo hili tayari limetimiza lengo lake kuu.</p>
         <p>Si kwa ajili ya faida, bali kwa ajili ya kuitambulisha fasihi ya Kigeorgia.</p>
         <p>Zawadi nyingine ya fasihi ya Kigeorgia kwa dunia.</p>
+
         <div class="translation-note" data-lang="ka">
-          <div class="translation-badge">ამ გამოცემის შესახებ (ქართული):</div>
-          არაკომერციული გამოცემა, რომელიც მიზნად ისახავს ვაჟა-ფშაველას პოეტური სამყაროსა და სიმბოლური შინაარსის გაცნობას მსოფლიოსთვის.
+          <div class="translation-badge">ამ გამოცემის შესახებ (სრული ქართული):</div>
+          <p>ეს გამოცემა თავისუფლად ვრცელდება. იგი შეიქმნა არა კომერციული მიზნებისთვის, არამედ იმისთვის, რომ ვაჟა-ფშაველას პოეტური სამყარო და მისი ნაწარმოების ღრმა სიმბოლური მნიშვნელობა უფრო ფართოდ გაიცნოს მსოფლიომ.</p>
+          <p>„არწივი ვნახე დაჭრილი“ ერთი შეხედვით მცირე მოცულობის ნაწარმოებია, თუმცა მასში თავმოყრილია ადამიანის არსებობისთვის მნიშვნელოვანი საკითხები: თავისუფლება, ძალა, ღირსება, ბრძოლა, სისუსტე და სხვაობა გარეგნულ ძალასა და შინაგან სიმტკიცეს შორის.</p>
+          <p>მისი მიზანია, მკითხველს დააფიქროს, რას ნიშნავს იყო ძლიერი მაშინაც, როდესაც ძალა დროებით დაკარგული გაქვს. არა მოგებისთვის, არამედ ქართული ლიტერატურის გასაცნობად — კიდევ ერთი საჩუქარი მსოფლიოს.</p>
         </div>
         <div class="translation-note" data-lang="en">
-          <div class="translation-badge">About This Edition (English):</div>
-          A free, non-commercial cultural edition introducing Vazha-Pshavela’s poetic world and symbolic depth to global readers.
+          <div class="translation-badge">About This Edition (Full English):</div>
+          <p>This edition is distributed freely—not for commercial gain, but so that Vazha-Pshavela’s poetic world and deep symbolic meaning may become better known worldwide.</p>
+          <p>“The Wounded Eagle” is compact in form yet gathers vital questions of human existence: freedom, strength, dignity, struggle, vulnerability, and the divide between outward power and inner fortitude.</p>
+          <p>Its goal is to prompt reflection on remaining strong even when strength is temporarily lost—another gift of Georgian literature to the world.</p>
         </div>
         <div class="translation-note" data-lang="ar">
-          <div class="translation-badge">عن هذا الإصدار (العربية):</div>
-          إصدار ثقافي غير ربحي لتعريف القراء في العالم بعالم فاجا بشافيلا الشعري ودلالاته الرمزية.
+          <div class="translation-badge">عن هذا الإصدار (العربية الكاملة):</div>
+          <p>يُوزّع هذا الإصدار مجاناً لا لأغراض تجارية، بل ليصل عالم فاجا بشافيلا الشعري ومعناه الرمزي العميق إلى قرّاء العالم.</p>
+          <p>يجمع «النسر الجريح» قضايا الوجود الإنساني: الحرية، والقوة، والكرامة، والصراع، والضعف، والفرق بين القوة الظاهرة والثبات الداخلي — هدية أخرى من الأدب الجورجي إلى العالم.</p>
         </div>
       </section>
 
@@ -658,17 +458,21 @@
         <p>Taswira ya kishairi hapa imebadilika kuwa hadithi ya kisanaa, na ujumbe wa ishara uliowekwa katika mistari michache umekuwa mjadala mpana zaidi wa kifalsafa.</p>
         <p>Nina matumaini kuwa kitabu hiki kitakuwa daraja jingine dogo kati ya fasihi ya Kigeorgia na dunia.</p>
         <p class="signature">Vakhtang Imerlishvili</p>
+
         <div class="translation-note" data-lang="ka">
-          <div class="translation-badge">წინასიტყვაობა (ქართული):</div>
-          სუაჰილური ტექსტი გადმოსცემს წინასიტყვაობას დაჭრილ არწივზე, ყვავ-ყორნების წინააღმდეგ პროტესტსა და კითხვას, არის თუ არა ნამდვილი გამარჯვება დასუსტებულ მოწინააღმდეგეზე გამარჯვება.
+          <div class="translation-badge">წინასიტყვაობა (სრული ქართული):</div>
+          <p>არსებობს ნაწარმოებები, რომელთა სიდიადე მოცულობაში არ უნდა ვეძებოთ — ასეთია ვაჟა-ფშაველას „არწივი“. პოეტი გვიჩვენებს დაჭრილ არწივს, რომელიც ყვავ-ყორნებს ებრძვის: ფრთა მიწაზე მიეთრევა, მკერდი სისხლით აქვს მოსვრილი, ხოლო ყვავ-ყორნები მის დასუსტებას ელოდნენ.</p>
+          <p>ამ სურათში იმალება ღრმა სიმბოლური სათქმელი და პროტესტი იმ უსამართლობის წინააღმდეგ, როდესაც სუსტს ესხმიან თავს. მთავარი კითხვაა: არის თუ არა გამარჯვება ნამდვილი, როდესაც მოწინააღმდეგე დაჭრილი და დაუძლურებულია?</p>
         </div>
         <div class="translation-note" data-lang="en">
-          <div class="translation-badge">Preface (English):</div>
-          Translates the preface on the wounded eagle, protest against crows, and whether triumph over a weakened adversary is true victory.
+          <div class="translation-badge">Preface (Full English):</div>
+          <p>Some works do not measure greatness by length; such is Vazha-Pshavela’s “The Eagle.” A wounded eagle fights crows on the ground, one wing dragging and blood staining its breast, while crows await its weakness.</p>
+          <p>Beneath this image lies a protest against injustice when the fallen are attacked, raising the core question: is victory real when the adversary is already wounded and weakened?</p>
         </div>
         <div class="translation-note" data-lang="ar">
-          <div class="translation-badge">المقدمة (العربية):</div>
-          تترجم المقدمة حول النسر الجريح والاحتجاج على الغربان والتساؤل إن كان الانتصار على خصمٍ ضعيفٍ نصراً حقيقياً.
+          <div class="translation-badge">المقدمة (العربية الكاملة):</div>
+          <p>لا تُقاس عظمة بعض النصوص بطولها، وهكذا «النسر» لفاجا بشافيلا: نسر جريح يواجه الغربان على الأرض وجناحه يجرّ نفسه وصدره مثخن بالدماء.</p>
+          <p>يحمل النص احتجاجاً على الظلم ويطرح سؤالاً جوهرياً: هل يكون الانتصار حقيقياً حين يكون الخصم جريحاً ومُنهكاً؟</p>
         </div>
       </section>
 
@@ -684,17 +488,45 @@ Ole wenu, enyi kunguru,
 Kwa saa mbaya alianguka mikononi mwenu,
 La sivyo ningeona manyoya yenu
 Yakiwa yametandazwa, yametawanyika uwanjani!</div>
+
         <div class="translation-note" data-lang="ka">
           <div class="translation-badge">ორიგინალი (ქართული):</div>
-          არწივი ვნახე დაჭრილი, ყვავ-ყორნებს ეომებოდა... (ვაჟა-ფშაველას 10-სტრიქონიანი ლექსის სუაჰილური თარგმანი).
+          <p class="poem-ref">არწივი ვნახე დაჭრილი,
+ყვავ-ყორნებს ეომებოდა,
+ეწადა ბეჩავს ადგომა,
+მაგრამ ვეღარა დგებოდა,
+ცალს მხარს მიწაზე მიითრევს,
+გულისპირს სისხლი სცხებოდა.
+ვაჰ, დედას თქვენსა, ყოვებო,
+ცუდ დროს ჩაგიგდავთ ხელადა,
+თორო ვნახავდი თქვენს ბუმბულს
+გაშლილს, გაფანტულს ველადა!</p>
         </div>
         <div class="translation-note" data-lang="en">
           <div class="translation-badge">Original (English):</div>
-          Swahili rendering of Vazha-Pshavela’s 10-line poem “The Eagle” (1887).
+          <p class="poem-ref">I saw a wounded eagle,
+Waging war against crows;
+The poor bird wished to rise,
+Yet could rise no more;
+One shoulder it drags on the ground,
+Blood stains its breast.
+Woe to you, crows,
+At a bad hour it fell into your hands—
+Else I would see your plumage
+Spread out, scattered across the field!</p>
         </div>
         <div class="translation-note" data-lang="ar">
           <div class="translation-badge">الأصل (العربية):</div>
-          ترجمة بالسواحيلية لقصيدة فاجا بشافيلا «النسر» (1887).
+          <p class="poem-ref">رأيتُ نسراً جريحاً،
+يحاربُ الغربان؛
+أراد المسكينُ أن ينهض،
+ولكن لم يعد يستطيع أن يقوم،
+يجرُّ كتفاً واحدةً على الأرض،
+والدمُ يلطّخُ صدره.
+ويلٌ لكم، أيها الغربان،
+في ساعةٍ سيئةٍ وقعَ في أيديكم،
+وإلا لرأيتُ ريشكم
+مبسوطاً، متناثراً في السهل!</p>
         </div>
       </section>
 
@@ -703,15 +535,15 @@ Yakiwa yametandazwa, yametawanyika uwanjani!</div>
         <p><strong>Vazha-Pshavela (Luka Razikashvili, 1861–1915):</strong> Alizaliwa Chargali, Pshavi. Gwiji wa fasihi ya Kigeorgia ambaye kazi zake zinajikita katika maumbile ya milima, heshima ya binadamu, na uchaguzi wa kimaadili.</p>
         <div class="translation-note" data-lang="ka">
           <div class="translation-badge">ვაჟა-ფშაველას შესახებ (ქართული):</div>
-          ლუკა რაზიკაშვილი (1861–1915), დაბადებული ჩარგალში, ფშავში — ქართული ლიტერატურის კლასიკოსი.
+          <p><strong>ვაჟა-ფშაველა (ლუკა რაზიკაშვილი, 1861–1915):</strong> დაიბადა ჩარგალში, ფშავში. ქართული ლიტერატურის კლასიკოსი, რომლის შემოქმედებაც მთის ბუნებას, ადამიანის ღირსებასა და ზნეობრივ არჩევანს ეფუძნება.</p>
         </div>
         <div class="translation-note" data-lang="en">
           <div class="translation-badge">About Vazha-Pshavela (English):</div>
-          Luka Razikashvili (1861–1915), born in Chargali, Pshavi — classic of Georgian literature.
+          <p><strong>Vazha-Pshavela (Luka Razikashvili, 1861–1915):</strong> Born in Chargali, Pshavi; a classic of Georgian literature centered on mountain nature, human dignity, and moral choice.</p>
         </div>
         <div class="translation-note" data-lang="ar">
           <div class="translation-badge">عن فاجا بشافيلا (العربية):</div>
-          لوكا رازيكاشفيلي (1861–1915)، وُلد في تشارغالي ببشافي — من أعلام الأدب الجورجي.
+          <p><strong>فاجا بشافيلا (لوكا رازيكاشفيلي، 1861–1915):</strong> وُلد في تشارغالي ببشافي؛ من أعلام الأدب الجورجي الذي يرتكز على طبيعة الجبال وكرامة الإنسان والاختيار الأخلاقي.</p>
         </div>
       </section>
 
@@ -723,16 +555,16 @@ Yakiwa yametandazwa, yametawanyika uwanjani!</div>
         <p>Ukoo wa upande wa mama wa mwandishi — Razikashvili — unatoka Chargali ya Pshavi na unaunganishwa na mizizi ileile ya kihistoria ambamo familia ya Vazha-Pshavela ilichipukia.</p>
         <p>Uhusiano huu wa kifamilia una umuhimu wa pekee kwake na unazidi kuimarisha mtazamo wake binafsi kuelekea ulimwengu wa fasihi ya Kigeorgia.</p>
         <div class="translation-note" data-lang="ka">
-          <div class="translation-badge">ავტორის შესახებ (ქართული):</div>
-          ვახტანგ იმერლიშვილი — აღმოსავლეთმცოდნე, არაბისტი და დამოუკიდებელი ავტორი; დედულეთი — ჩარგალი, რაზიკაშვილების საგვარეულო.
+          <div class="translation-badge">ავტორის შესახებ (სრული ქართული):</div>
+          <p>ვახტანგ იმერლიშვილი — აღმოსავლეთმცოდნე, არაბისტი და დამოუკიდებელი ავტორი, რომელიც მრავალი წელია ცხოვრობს და საქმიანობს აღმოსავლეთ აფრიკასა და არაბულ სამყაროში. მისი ლიტერატურული ინიციატივები ქართული კლასიკური ნაწარმოებების თანამედროვე ნარატიულ ფორმით გადმოცემას ემსახურება. დედულეთის საგვარეულო — რაზიკაშვილები — ჩარგლიდან მომდინარეობს.</p>
         </div>
         <div class="translation-note" data-lang="en">
-          <div class="translation-badge">About the Author (English):</div>
-          Vakhtang Imerlishvili — Orientalist, Arabist, and independent author with maternal roots in Chargali (Razikashvili lineage).
+          <div class="translation-badge">About the Author (Full English):</div>
+          <p>Vakhtang Imerlishvili is an Orientalist, Arabist, and independent author who has lived and worked for many years in East Africa and the Arab world, presenting Georgian classics in contemporary narrative form. His maternal lineage, Razikashvili, originates in Chargali.</p>
         </div>
         <div class="translation-note" data-lang="ar">
-          <div class="translation-badge">عن المؤلف (العربية):</div>
-          فاختانغ إيمرليشفيلي — مستشرق ومستعرب ومؤلف مستقل تعود جذور أسرته من جهة الأم إلى تشارغالي.
+          <div class="translation-badge">عن المؤلف (العربية الكاملة):</div>
+          <p>فاختانغ إيمرليشفيلي مستشرق ومستعرب ومؤلف مستقل عاش وعمل سنوات طويلة في شرق أفريقيا والعالم العربي، ويهدف إلى تقديم الأدب الجورجي الكلاسيكي بصيغة سردية معاصرة؛ وتعود جذور أسرته من جهة الأم (آل رازيكاشفيلي) إلى تشارغالي.</p>
         </div>
       </section>
 
@@ -748,17 +580,18 @@ Yakiwa yametandazwa, yametawanyika uwanjani!</div>
         <p><strong>Asili:</strong> Vazha-Pshavela, “Tai”, mwaka 1887.</p>
         <p><strong>Mwandishi / Urekebishaji:</strong> Vakhtang Imerlishvili.</p>
         <p><strong>Muundo:</strong> Usimulizi wa kisasa na tafsiri ya kifasihi.</p>
+
         <div class="translation-note" data-lang="ka">
-          <div class="translation-badge">შენიშვნა მკითხველისთვის (ქართული):</div>
-          განმარტება, რომ გამოცემა წარმოადგენს თანამედროვე ნარატიულ გადმოცემასა და ინტერპრეტაციას (1887 წლის „არწივის“ საფუძველზე) და არა სიტყვასიტყვით თარგმანს.
+          <div class="translation-badge">შენიშვნა მკითხველისთვის (სრული ქართული):</div>
+          <p>ეს წიგნი არ არის ვაჟა-ფშაველას ლექსის სიტყვასიტყვითი თარგმანი — იგი თანამედროვე ნარატიული გადმოცემა და ლიტერატურული ინტერპრეტაციაა (ორიგინალი: „არწივი“, 1887; ავტორი/ადაპტაცია: ვახტანგ იმერლიშვილი). მისი მიზანი ორიგინალის ხელახლა აღმოჩენისკენ მოწვევაა.</p>
         </div>
         <div class="translation-note" data-lang="en">
-          <div class="translation-badge">Reader’s Note (English):</div>
-          Clarifies that this is a contemporary narrative adaptation and literary interpretation of “The Eagle” (1887), not a literal translation.
+          <div class="translation-badge">Reader’s Note (Full English):</div>
+          <p>This book is not a literal translation of Vazha-Pshavela’s poem, but a contemporary narrative adaptation and literary interpretation (Original: “The Eagle,” 1887; Author/Adaptation: Vakhtang Imerlishvili), intended as an invitation to rediscover the original.</p>
         </div>
         <div class="translation-note" data-lang="ar">
-          <div class="translation-badge">ملاحظة للقارئ (العربية):</div>
-          يوضح أن النص معالجة سردية معاصرة وتأويل أدبي لقصيدة «النسر» (1887) وليس ترجمة حرفية.
+          <div class="translation-badge">ملاحظة للقارئ (العربية الكاملة):</div>
+          <p>ليس هذا الكتاب ترجمة حرفية لقصيدة فاجا بشافيلا، بل معالجة سردية معاصرة وتأويل أدبي (الأصل: «النسر»، 1887؛ المؤلف/الاقتباس: فاختانغ إيمرليشفيلي)، دعوةً لإعادة اكتشاف الأصل.</p>
         </div>
       </section>
 
@@ -789,20 +622,17 @@ Yakiwa yametandazwa, yametawanyika uwanjani!</div>
         <p>Lakini maumbilini hakuna dhamana ya kutoshindwa: siku moja tai alijeruhiwa, na kimo chake cha kila siku kikawa hakifikiki tena.</p>
         <div class="translation-note" data-lang="ka">
           <div class="translation-badge">თავი I — მთის მბრძანებელი (ქართული):</div>
-          კავკასიონის ნისლიანი ქედები, თავისუფალი არწივი ცაში და დღე, როდესაც იგი დაიჭრა.
+          <p>მთები დუმდნენ. კავკასიონის ქედები ნისლში იყო გახვეული, ხეობიდან კი ცივი ქარი ამოდიოდა. მაღლა არწივი დაფრინავდა — მაგრამ ბუნებაში უძლეველობის გარანტია არ არსებობს: ერთ დღესაც იგი დაჭრეს.</p>
         </div>
         <div class="translation-note" data-lang="en">
           <div class="translation-badge">Chapter I — Sovereign of the Mountain (English):</div>
-          Misty Caucasus ridges, the eagle soaring freely, and the day it was struck.
+          <p>The mountains kept their silence in mist while cold wind rose from the gorge. High above soared the eagle—yet nature grants no guarantee of invincibility, and one day it was struck.</p>
         </div>
         <div class="translation-note" data-lang="ar">
           <div class="translation-badge">الفصل الأول — سيّد الجبل (العربية):</div>
-          قمم القوقاز الضبابية، تحليق النسر الحر، واليوم الذي أُصيب فيه.
+          <p>كانت الجبال صامتة يلفّها الضباب وتصعد من الوادي ريح باردة. في الأعالي حلّق النسر، لكن لا ضمان أبدياً للمنعة في الطبيعة، ففي أحد الأيام أُصيب.</p>
         </div>
-        <div class="chapter-nav">
-          <a href="#toc">← Yaliyomo</a>
-          <a href="#chapter-2">Sura ya II →</a>
-        </div>
+        <div class="chapter-nav"><a href="#toc">← Yaliyomo</a><a href="#chapter-2">Sura ya II →</a></div>
       </section>
 
       <section class="book-section" id="chapter-2">
@@ -811,20 +641,17 @@ Yakiwa yametandazwa, yametawanyika uwanjani!</div>
         <p>Bega moja lilikuwa likiburuzwa ardhini, alama ya damu ilionekana kifuani, lakini tai aliyepoteza uwezo wa kuruka bado alijaribu kuinuka na hakukataa kupigana.</p>
         <div class="translation-note" data-lang="ka">
           <div class="translation-badge">თავი II — დაჭრილი ფრთები (ქართული):</div>
-          მიწაზე დაცემული ფრინველი, სისხლიანი მკერდი და წამოდგომისა და ბრძოლის ურყევი მცდელობა.
+          <p>მიწაზე იწვა ფრინველი, რომლის ადგილი ბუნების კანონით ცაშია. მხარი მიწაზე მიეთრეოდა, მკერდზე სისხლის კვალი ეტყობოდა, თუმცა ფრენადაკარგული არწივი მაინც ცდილობდა წამოდგომას და ბრძოლაზე უარს არ ამბობდა.</p>
         </div>
         <div class="translation-note" data-lang="en">
           <div class="translation-badge">Chapter II — Wounded Wings (English):</div>
-          The fallen bird on the ground, blood on its breast, and its refusal to yield.
+          <p>On the ground lay a bird meant for the sky, dragging one shoulder with blood on its breast—yet though unable to fly, it still strove to rise and refused to fight no more.</p>
         </div>
         <div class="translation-note" data-lang="ar">
           <div class="translation-badge">الفصل الثاني — أجنحة جريحة (العربية):</div>
-          طائر على الأرض وصدر مثخن بالدماء وإصرار على المقاومة رغم فقدان التحليق.
+          <p>على الأرض استلقى طائرٌ خُلق للسماء، يجرّ كتفاً والدم يلطّخ صدره، ومع فقدانه التحليق حاول النهوض ولم يتخلّ عن القتال.</p>
         </div>
-        <div class="chapter-nav">
-          <a href="#chapter-1">← Sura ya I</a>
-          <a href="#chapter-3">Sura ya III →</a>
-        </div>
+        <div class="chapter-nav"><a href="#chapter-1">← Sura ya I</a><a href="#chapter-3">Sura ya III →</a></div>
       </section>
 
       <section class="book-section" id="chapter-3">
@@ -833,20 +660,17 @@ Yakiwa yametandazwa, yametawanyika uwanjani!</div>
         <p>Ushindi una thamani gani wakati mpinzani hawezi tena kujilinda? Tai aliyejeruhiwa bado hakuwa mawindo ya kawaida — asili yake haikubadilika.</p>
         <div class="translation-note" data-lang="ka">
           <div class="translation-badge">თავი III — ყვავ-ყორნების დრო (ქართული):</div>
-          ყვავ-ყორნების გააქტიურება სიმაღლის დაკარგვისას და არწივის უცვლელი ბუნება.
+          <p>ყვავ-ყორნები მაშინ გააქტიურდნენ, როცა არწივმა სიმაღლე დაკარგა. რა ღირს გამარჯვება, როცა მოწინააღმდეგეს თავის დაცვა აღარ შეუძლია? დაჭრილი არწივი მაინც არ იყო უბრალო ნადავლი.</p>
         </div>
         <div class="translation-note" data-lang="en">
           <div class="translation-badge">Chapter III — The Hour of the Crows (English):</div>
-          Crows gathering once height is lost, while the eagle’s nature remains unchanged.
+          <p>Crows grew bold when the eagle lost height. What is victory worth when the opponent cannot defend itself? Even wounded, the eagle was no ordinary prey.</p>
         </div>
         <div class="translation-note" data-lang="ar">
           <div class="translation-badge">الفصل الثالث — زمن الغربان (العربية):</div>
-          تجرّؤ الغربان بعد فقدان العلو، بينما يبقى جوهر النسر ثابتاً.
+          <p>نشطت الغربان حين فقد النسر العلوّ. ما قيمة الانتصار والخصم عاجز عن الدفاع؟ فالنسر الجريح لم يكن صيداً عادياً ولم يتغير جوهره.</p>
         </div>
-        <div class="chapter-nav">
-          <a href="#chapter-2">← Sura ya II</a>
-          <a href="#chapter-4">Sura ya IV →</a>
-        </div>
+        <div class="chapter-nav"><a href="#chapter-2">← Sura ya II</a><a href="#chapter-4">Sura ya IV →</a></div>
       </section>
 
       <section class="book-section" id="chapter-4">
@@ -855,20 +679,17 @@ Yakiwa yametandazwa, yametawanyika uwanjani!</div>
         <p>Upendeleo wa leo si wa milele, na kumhukumu binadamu kwa kutazama nyakati zake ngumu zaidi pekee ni dhuluma.</p>
         <div class="translation-note" data-lang="ka">
           <div class="translation-badge">თავი IV — ცუდი დრო (ქართული):</div>
-          წარმავალი უპირატესობა და უსამართლობა, როდესაც ადამიანს მხოლოდ მძიმე წუთებით აფასებენ.
+          <p>რა ცუდ დროს ჩაუვარდათ ეს არწივი ხელში ყვავ-ყორნებს — თავისუფალი ფრენისას მასთან მიახლოებას ვერავინ გაბედავდა. დღევანდელი უპირატესობა მარადიული არ არის.</p>
         </div>
         <div class="translation-note" data-lang="en">
           <div class="translation-badge">Chapter IV — A Poor Hour (English):</div>
-          Fleeting advantage and the injustice of judging a person solely by their hardest hour.
+          <p>At what a poor hour this eagle fell into the crows’ hands—in free flight none would dare approach. Today’s advantage is not eternal, and judging by hardest moments alone is unjust.</p>
         </div>
         <div class="translation-note" data-lang="ar">
           <div class="translation-badge">الفصل الرابع — ساعة غير مواتية (العربية):</div>
-          زوال التفوق الظرفي وظلم الحكم على الإنسان من خلال أشد لحظاته قسوة.
+          <p>في أي ساعة سيئة وقع النسر في أيدي الغربان، ففي تحليقه الحر لم يجرؤ أحد على الاقتراب؛ وتفوّق اليوم ليس أبدياً.</p>
         </div>
-        <div class="chapter-nav">
-          <a href="#chapter-3">← Sura ya III</a>
-          <a href="#chapter-5">Sura ya V →</a>
-        </div>
+        <div class="chapter-nav"><a href="#chapter-3">← Sura ya III</a><a href="#chapter-5">Sura ya V →</a></div>
       </section>
 
       <section class="book-section" id="chapter-5">
@@ -877,20 +698,17 @@ Yakiwa yametandazwa, yametawanyika uwanjani!</div>
         <p>Tai si tai kwa nguvu ya mabawa pekee — kiini chake kiko katika hisia ya ndani ya uhuru ambayo jeraha moja haliwezi kuifuta.</p>
         <div class="translation-note" data-lang="ka">
           <div class="translation-badge">თავი V — ფრთებზე მეტი (ქართული):</div>
-          ხალხებისა და ინდივიდების ისტორია, რომლებმაც დაცემის მიუხედავად იდენტობა შეინარჩუნეს.
+          <p>მის ბრძოლაში იმ ხალხებისა და ადამიანების ამბავს ვხედავდი, რომლებმაც დაცემა გამოცადეს, მაგრამ იდენტობა არ დაკარგეს. არწივის არსი თავისუფლების შინაგან განცდაშია.</p>
         </div>
         <div class="translation-note" data-lang="en">
           <div class="translation-badge">Chapter V — More Than Wings (English):</div>
-          People and nations who endured falls without surrendering their identity or inner freedom.
+          <p>In its struggle appeared the story of peoples who endured falls without losing identity. An eagle is more than wings; its essence is an inner freedom no wound erases.</p>
         </div>
         <div class="translation-note" data-lang="ar">
           <div class="translation-badge">الفصل الخامس — أسمى من الأجنحة (العربية):</div>
-          حكاية الأفراد والشعوب الذين صمدوا واحتفظوا بهويتهم رغم الانكسار.
+          <p>في صراعه تجلّت حكاية الشعوب والأفراد الذين عرفوا السقوط دون أن يفقدوا هويتهم؛ فالنسر جوهرٌ من الحرية لا يمحوه جرح.</p>
         </div>
-        <div class="chapter-nav">
-          <a href="#chapter-4">← Sura ya IV</a>
-          <a href="#conclusion">Hitimisho →</a>
-        </div>
+        <div class="chapter-nav"><a href="#chapter-4">← Sura ya IV</a><a href="#conclusion">Hitimisho →</a></div>
       </section>
 
       <section class="book-section section-card" id="conclusion">
@@ -908,22 +726,23 @@ Yakiwa yametandazwa, yametawanyika uwanjani!</div>
         <p>Bawa lililojeruhiwa halimaanishi mwisho wa uhuru.</p>
         <p>Tai anaweza kuanguka, lakini utai haumaliziki.</p>
         <p class="signature">Vakhtang Imerlishvili</p>
+
         <div class="translation-note" data-lang="ka">
-          <div class="translation-badge">დასკვნა — იქ, სადაც თავისუფლება არ კვდება (ქართული):</div>
-          დაჭრილი ფრთა თავისუფლების დასასრულს არ ნიშნავს — არწივი შეიძლება დაეცეს, მაგრამ არწივობა არ მთავრდება.
+          <div class="translation-badge">დასკვნა — იქ, სადაც თავისუფლება არ კვდება (სრული ქართული):</div>
+          <p>არსებობს დაცემა, რომელიც დასასრულს არ ნიშნავს, ჭრილობა, რომელიც სულს ვერ იმორჩილებს, და გამარჯვება, რომელიც სინამდვილეში გამარჯვება არ არის.</p>
+          <p>დაჭრილი არწივი არ ხდება ყვავი მხოლოდ იმიტომ, რომ მიწაზე აღმოჩნდა. ნამდვილი ღირსება უმძიმეს წუთებში საკუთარი თავის შენარჩუნებაშია. დაჭრილი ფრთა თავისუფლების დასასრულს არ ნიშნავს — არწივი შეიძლება დაეცეს, მაგრამ არწივობა არ მთავრდება.</p>
         </div>
         <div class="translation-note" data-lang="en">
-          <div class="translation-badge">Conclusion — Where Freedom Does Not Die (English):</div>
-          A wounded wing does not end freedom; an eagle may fall, yet eaglehood does not end.
+          <div class="translation-badge">Conclusion — Where Freedom Does Not Die (Full English):</div>
+          <p>There is a fall that is not an end, a wound that cannot conquer the spirit, and a victory that is no victory at all. A wounded eagle does not become a crow simply by touching the ground.</p>
+          <p>A wounded wing does not end freedom: an eagle may fall, yet eaglehood does not end.</p>
         </div>
         <div class="translation-note" data-lang="ar">
-          <div class="translation-badge">الخاتمة — حيث لا تموت الحرية (العربية):</div>
-          الجناح الجريح لا ينهي الحرية؛ قد يسقط النسر لكن جوهره لا ينتهي.
+          <div class="translation-badge">الخاتمة — حيث لا تموت الحرية (العربية الكاملة):</div>
+          <p>هناك سقوط لا يعني النهاية، وجرح لا يُخضع الروح، ونصر ليس نصراً. لا يصير النسر غراباً لمجرد أنه على الأرض.</p>
+          <p>الجناح الجريح لا يعني نهاية الحرية: قد يسقط النسر، لكن «النسورية» لا تنتهي.</p>
         </div>
-        <div class="chapter-nav">
-          <a href="#chapter-5">← Sura ya V</a>
-          <a href="#top">Mwanzo ↑</a>
-        </div>
+        <div class="chapter-nav"><a href="#chapter-5">← Sura ya V</a><a href="#top">Mwanzo ↑</a></div>
       </section>
 
       <section class="book-section section-card" id="swahili-coordination">
@@ -932,23 +751,23 @@ Yakiwa yametandazwa, yametawanyika uwanjani!</div>
         <p>Faith Cherono ni mshiriki wa kitamaduni kutoka Kenya anayeshiriki ndani ya Chargali Legacy katika kuendeleza mkondo wa Kiswahili na kusaidia kutambulisha fasihi ya Kigeorgia nchini Kenya na Afrika Mashariki.</p>
         <p>Mwelekeo mkuu wa kazi yake ni kuwasilisha maandishi ya Vazha-Pshavela kwa hadhira inayozungumza Kiswahili na kuhimiza mazungumzo ya kifasihi kati ya tamaduni za Georgia na Afrika Mashariki.</p>
         <p>Ndani ya mpango huu, maanani maalum yanawekwa katika usambazaji wa fasihi ya Kigeorgia kwa Kiswahili na upatikanaji wake kwa wasomaji wa Afrika Mashariki.</p>
+
         <div class="translation-note" data-lang="ka">
           <div class="translation-badge">სუაჰილის მიმართულების კოორდინაცია (ქართული):</div>
-          Faith Cherono — კენიის კულტურული მიმართულებისა და სუაჰილისენოვანი თანამშრომლობის კოორდინატორი Chargali Legacy-ის ფარგლებში.
+          <p><strong>Faith Cherono</strong> — კენიის კულტურული მიმართულებისა და სუაჰილისენოვანი თანამშრომლობის კოორდინატორი. კენიელი კულტურული თანამშრომელი, რომელიც Chargali Legacy-ის ფარგლებში ავითარებს სუაჰილის მიმართულებას და ხელს უწყობს ვაჟა-ფშაველასა და ქართული ლიტერატურის გაცნობას კენიასა და აღმოსავლეთ აფრიკაში.</p>
         </div>
         <div class="translation-note" data-lang="en">
           <div class="translation-badge">Swahili Coordination (English):</div>
-          Faith Cherono — Kenyan Cultural &amp; Swahili Language Coordinator within Chargali Legacy.
+          <p><strong>Faith Cherono</strong> — Kenyan Cultural &amp; Swahili Language Coordinator. A Kenyan cultural collaborator within Chargali Legacy developing the Swahili track and introducing Vazha-Pshavela and Georgian literature in Kenya and East Africa.</p>
         </div>
         <div class="translation-note" data-lang="ar">
           <div class="translation-badge">تنسيق المسار السواحيلي (العربية):</div>
-          Faith Cherono — منسقة الثقافة الكينية والتعاون باللغة السواحيلية ضمن Chargali Legacy.
+          <p><strong>Faith Cherono</strong> — منسقة الثقافة الكينية والتعاون باللغة السواحيلية ضمن Chargali Legacy، تعمل على تطوير المسار السواحيلي وتعريف قرّاء كينيا وشرق أفريقيا بأعمال فاجا بشافيلا والأدب الجورجي.</p>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- Footer -->
   <footer id="contact">
     <div class="footer-inner">
       <div class="footer-title">CHARGALI LEGACY</div>
@@ -956,11 +775,9 @@ Yakiwa yametandazwa, yametawanyika uwanjani!</div>
       <p>Mwandishi: Vakhtang Imerlishvili</p>
       <p>Mawasiliano: <a href="mailto:chargalilegacy@gmail.com" class="footer-mail">chargalilegacy@gmail.com</a></p>
       <div class="footer-links">
-        <a href="https://chargali-legacy.blogspot.com/?m=1" target="_blank" rel="noopener noreferrer" class="blog-btn">
-          Chargali Legacy Blog
-        </a>
+        <a href="https://chargali-legacy.blogspot.com/?m=1" target="_blank" rel="noopener noreferrer" class="blog-btn">Chargali Legacy Blog</a>
       </div>
-      <p>Hili ni toleo huru, lisilo la kibiashara la kitamaduni, lililoundwa ili kuitambulisha fasihi ya Kigeorgia kwa wasomaji wa kimataifa.</p>
+      <p id="footerNotice">Hili ni toleo huru, lisilo la kibiashara la kitamaduni, lililoundwa ili kuitambulisha fasihi ya Kigeorgia kwa wasomaji wa kimataifa.</p>
     </div>
   </footer>
 
@@ -983,12 +800,21 @@ Yakiwa yametandazwa, yametawanyika uwanjani!</div>
       }
     });
 
+    const footerTexts = {
+      none: 'Hili ni toleo huru, lisilo la kibiashara la kitamaduni, lililoundwa ili kuitambulisha fasihi ya Kigeorgia kwa wasomaji wa kimataifa.',
+      ka: 'ეს არის თავისუფალი, არაკომერციული კულტურული გამოცემა, რომელიც შექმნილია ქართული ლიტერატურის საერთაშორისო მკითხველისთვის გასაცნობად.',
+      en: 'This is a free, non-commercial cultural edition created to introduce Georgian literature to international readers.',
+      ar: 'هذا إصدار ثقافي مجاني غير ربحي أُعدّ لتعريف القرّاء الدوليين بالأدب الجورجي.'
+    };
+
     const compareButtons = document.querySelectorAll('.compare-btn');
+    const footerNotice = document.getElementById('footerNotice');
     compareButtons.forEach(btn => {
       btn.addEventListener('click', () => {
         const mode = btn.dataset.compare;
         document.body.setAttribute('data-compare', mode);
         compareButtons.forEach(b => b.classList.toggle('active', b === btn));
+        if (footerNotice) footerNotice.textContent = footerTexts[mode] || footerTexts.none;
       });
     });
   </script>
