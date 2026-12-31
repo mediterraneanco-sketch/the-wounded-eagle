@@ -8,13 +8,16 @@
 * `swahili-track.html` — სუაჰილის სრული გამოცემა (`Tai Aliyejeruhiwa`) პარალელური შედარების რეჟიმით (ქართული, ინგლისური, არაბული) და Faith Cherono-ს კოორდინაციის სექციით.
 * `file_00000000b1789211af81d36f49521e38.png` — Chargali Legacy-ის ლოგო (ჰედერის/ყდის ჩარჩოში).
 * `file_00000000ebd092a784027300b81be9b6.png` — დამატებული ილუსტრაცია/ფოტო, ჩასმული:
-  * `index.html`-ში: „ორიგინალი“ („ველადა!“) ბლოკის შემდეგ და „ავტორის შესახებ“ (სადაც JS-ით ვაჟა-ფშაველას ბიოგრაფია გამოიყოფა) განყოფილების წინ[span_0](start_span)[span_0](end_span).
-  * `swahili-track.html`-ში: „Asili“ განყოფილების შემდეგ და „Kuhusu Vazha-Pshavela“ განყოფილების წინ[span_1](start_span)[span_1](end_span).
+  * `index.html`-ის ქართულ ვერსიაში (`#edition-ka`): `#original` („ველადა!“) ბლოკის შემდეგ და `#about-author`-ის წინ.
+  * `index.html`-ის ინგლისურ ვერსიაში (`#edition-en`): `#original-en` ბლოკის შემდეგ და `#about-author-en`-ის წინ.
+  * `index.html`-ის არაბულ ვერსიაში (`#edition-ar`): `#original-ar` ბლოკის შემდეგ და `#about-author-ar`-ის წინ.
+  * `swahili-track.html`-ში: `#original` („Asili“) ბლოკის შემდეგ და `#about-vazha`-ს წინ[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span)[span_2](start_span)[span_2](end_span).
 
 ## განახლების შენიშვნა
 
-* ორივე HTML ფაილში ჩაისვა მხოლოდ `file_00000000ebd092a784027300b81be9b6.png` მითითებულ პოზიციებზე; ტექსტები, სტილები და სკრიპტები უცვლელია[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span).
-* რეპოზიტორიუმის root დირექტორიაში აუცილებლად უნდა იდოს `file_00000000ebd092a784027300b81be9b6.png` (ზუსტად იმავე სახელით, რათა `<img>` სწორად ჩაიტვირთოს)[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span).
+* `index.html`-ში ფოტო (`file_00000000ebd092a784027300b81be9b6.png`) გათანაბრდა სამივე ენოვან ვერსიაში (ქართული, ინგლისური, არაბული), ხოლო `swahili-track.html`-ში უცვლელად დარჩა.
+* სხვა ტექსტები, სტილები და სკრიპტები შეცვლილი არ არის.
+* რეპოზიტორიუმის root დირექტორიაში აუცილებლად უნდა იდოს `file_00000000ebd092a784027300b81be9b6.png` ზუსტად იმავე სახელით[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span).
 
 ## კონტაქტი
 
